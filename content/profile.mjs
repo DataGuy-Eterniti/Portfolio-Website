@@ -146,6 +146,7 @@ export const certificates = [
   ['AI and agents', [
     ['neurips-repro', 'NeurIPS 2026 Papers Repro Hackathon, participation', 'Hugging Face and Gradio', 'Dec 2026'],
     ['lexsi', 'AI Safety and Alignment Hackathon, participation', 'Lexsi.ai with Cohere Labs and Hugging Face', 'Nov 2026'],
+    ['lablab-ai-factory', 'AI Factory, completed with a submission', 'lablab.ai', 'Aug 2026'],
     ['udara-agents', 'The Udara Project, agentic AI, participation', 'The Udara Project and NSK.AI', 'Jul 2026'],
     ['lablab-enterprise', 'Transforming Enterprise Through AI', 'lablab.ai', 'May 2026'],
     ['udara-learner', 'The Udara Project, five-day workshop', 'The Udara Project and NSK.AI', 'May 2026'],

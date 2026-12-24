@@ -30,6 +30,7 @@ Every number on the site should trace to a row here. Checked 24 December 2026.
 | Knight Eterniti, WifWheel | README of each public repository |
 | SmartFarmar | Pitch deck, which names another founder, and the prototype's commit history, which is the owner's |
 | Retain | Owner's experiment log: best public score 0.83826 on 24 December 2026. Competition still open |
+| Demo videos | Compressed from recordings supplied by the owner. KollyKode is cut from 1:27 to 2:14 to remove account details |
 | KollyKode, NecroLab AI, polygenic risk | README of each public repository |
 | CASMI, Clarity, BotaniTech, HackaCon | Project brief |
 | Manuscript and conference status | Profile brief and project brief |

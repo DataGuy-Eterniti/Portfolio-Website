@@ -36,7 +36,7 @@ export const experience = [
     dates: 'Sep 2025 – present',
     title: 'Co-founder, COO and Project Manager',
     org: 'FaceTrust AI',
-    text: 'Set scope, milestones and KPIs, and coordinate a team across product, biometrics, design, research and communications for an identity-verification venture.',
+    text: 'Set scope, milestones and KPIs, and coordinate a team across product, biometrics, design, research and communications for an identity-verification venture. Led the team to ₦50 million in equity-free funding.',
   },
   {
     dates: 'Sep – Nov 2026',
@@ -77,6 +77,7 @@ export const experience = [
 ];
 
 export const honours = [
+  ['2025 cohort', 'Student Venture Capital Grant, ₦50 million equity-free', 'Federal Ministry of Education. Won by FaceTrust AI, with me leading the team'],
   ['2026', 'Overall Best Graduating Student', 'Department of Biochemistry and Faculty of Life Sciences, University of Ilorin'],
   ['2026', 'Scholar of the Year, 2025/2026 session', 'Nigerian Society of Biochemistry Students, University of Ilorin chapter'],
   ['2026', 'Upskill with Cardtonic 4.0 scholarship', 'Selected as a scholar in AI-Powered Full-Stack Engineering'],

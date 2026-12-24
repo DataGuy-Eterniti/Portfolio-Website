@@ -7,7 +7,7 @@ Every number on the site should trace to a row here. Checked 24 December 2026.
 | Degree, CGPA 4.85/5.00, best graduating student, thesis | Profile brief and CV |
 | Roles and dates | Profile brief and CV; Codveda from the project brief |
 | Honours and leadership | Profile brief; USAII finalist status from the project brief |
-| FaceTrust AI grant: ₦50M, 45 of 30,000+ applicants | Profile brief and CV |
+| FaceTrust AI grant: ₦50M, 45 of 30,000+ applicants | Profile brief and CV; [winners page](https://svcg.education.gov.ng/winners) for the 2025 cohort entry; amount also in the UCJ interview; team leadership reported by the owner |
 | Certificates: titles, issuers and dates | Read from the documents in `archive/certificates/` and from the owner's private certificates folder, which is not in version control |
 | Bamise Hospital, March to August 2025 | End date confirmed by the owner; start month from the CVs |
 | FaceTrust AI usage: 5 institutions, 200+ faces, 1,000+ verifications | Reported by the owner, 24 December 2026; not independently audited |

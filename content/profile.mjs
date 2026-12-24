@@ -138,10 +138,14 @@ export const tools = [
 
 // [group, [[image, title, issuer, date], ...]]
 export const certificates = [
+  ['AMD and GPU computing', [
+    ['amd-prompting', 'Introduction to Prompting', 'AMD AI Academy and AMD University Program', 'Sep 2026'],
+    ['amd-agents', 'AI Agents 101: Building AI Agents with MCP and Open-Source Inference', 'AMD AI Academy', 'Sep 2026'],
+    ['amd-hackathon', 'AMD Developer Hackathon: ACT II, completed with a submission on AMD Developer Cloud and ROCm', 'lablab.ai', 'Jul 2026'],
+  ]],
   ['AI and agents', [
     ['neurips-repro', 'NeurIPS 2026 Papers Repro Hackathon, participation', 'Hugging Face and Gradio', 'Dec 2026'],
     ['lexsi', 'AI Safety and Alignment Hackathon, participation', 'Lexsi.ai with Cohere Labs and Hugging Face', 'Nov 2026'],
-    ['amd-agents', 'AI Agents 101: Building AI Agents with MCP and Open-Source Inference', 'AMD AI Academy', 'Sep 2026'],
     ['udara-agents', 'The Udara Project, agentic AI, participation', 'The Udara Project and NSK.AI', 'Jul 2026'],
     ['lablab-enterprise', 'Transforming Enterprise Through AI', 'lablab.ai', 'May 2026'],
     ['udara-learner', 'The Udara Project, five-day workshop', 'The Udara Project and NSK.AI', 'May 2026'],

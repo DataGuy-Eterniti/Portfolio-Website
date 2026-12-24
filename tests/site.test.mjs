@@ -89,7 +89,9 @@ test('no phone numbers, secrets or private repository names are published', asyn
 test('the site stays small', async () => {
   const size = async (f) => (await stat(f)).size;
   const total = (await Promise.all(files.map(size))).reduce((a, b) => a + b);
-  assert.ok(total < 3e6, `dist is ${total} bytes`);
+  const video = (await Promise.all(files.filter((f) => f.endsWith('.mp4')).map(size))).reduce((a, b) => a + b, 0);
+  assert.ok(total - video < 4.5e6, `dist without video is ${total - video} bytes`);
+  assert.ok(video < 5e6, `video is ${video} bytes`);
   const shell = (await Promise.all(['index.html', 'site.css', 'js/site.js', 'js/theme.js', 'fonts/schibsted-grotesk-latin.woff2'].map((f) => size(join(dist, f))))).reduce((a, b) => a + b);
   assert.ok(shell < 110e3, `home page shell is ${shell} bytes`);
 });

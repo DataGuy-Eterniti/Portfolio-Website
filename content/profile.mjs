@@ -144,5 +144,11 @@ export const certificates = [
     ['fucap-volunteer', 'Future-X Campus Ambassadors career seminar, volunteer', 'Unilever Nigeria and UNICEF GenU 9JA', 'Aug 2026'],
     ['udara-ambassador', 'Ambassador, The Udara Project', 'The Udara Project', 'Jun 2026'],
     ['alx-foundations', 'Professional Foundations', 'ALX', 'Oct 2024'],
+    ['agribusiness', 'Creating an Investment-Ready Agribusiness', 'GIZ, ComCashew and atingi', 'Sep 2026'],
+    ['conservation-agriculture', 'Introduction to Conservation Agriculture', 'GIZ, ComCashew and atingi', 'Sep 2026'],
+    ['niya', 'How to Author Your Own Book', 'Nigerian Youth Academy', 'Aug 2026'],
+    ['skillsbuild', 'IT Experience Orientation', 'IBM SkillsBuild', 'Nov 2025'],
+    ['elite-siwes', 'Seven-day SIWES documentation challenge', 'ELITE Mentorship Initiative', '2025'],
+    ['unilever-levelup', 'Level-Up Entrepreneurship Skills, Business Model Canvas', 'Unilever Nigeria', 'Jun 2024'],
   ]],
 ];

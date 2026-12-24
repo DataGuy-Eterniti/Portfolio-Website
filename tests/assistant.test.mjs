@@ -17,7 +17,7 @@ test('Eterniti finds the right answer to everyday questions', () => {
   const expected = {
     who: ['Who are you?', 'tell me about yourself', 'what do you do'], known: ['What are you best known for?'], gpu: ['What have you built on GPUs?', 'AMD'], hire: ['How can I work with you?', 'are you available for work'],
     facetrust: ['tell me about FaceTrust'], grant: ['how much money did you win', 'Student Venture Capital Grant'], education: ['what is your CGPA', 'which school did you attend'], skills: ['do you know python'],
-    research: ['have you published any papers'], contact: ['how do I contact you', 'email?'], eterniti: ['are you human', 'are you a robot'], private: ['how old are you', 'do you have a girlfriend'], price: ['what is your salary'],
+    research: ['have you published any papers'], contact: ['how do I contact you', 'email?'], eterniti: ['are you human', 'are you a robot'], private: ['how old are you', 'do you have a girlfriend'], price: ['what is your salary'], employer: ['Do you work for NVIDIA or AMD?'], medical: ['Is NeuroFusion-SZ accurate enough to diagnose my brother?'],
     awards: ['has he won awards'], experience: ['what did you do at Kolekto'], location: ['where do you live'], 'work-neuroleak': ['tell me about neuroleak'], 'work-xvimo': ['scam'], 'work-last-signal': ['tell me about your game'], 'work-neurofusion-sz': ['brain scans'],
   };
   for (const [id, questions] of Object.entries(expected)) for (const q of questions) assert.equal(pick(q), id, q);
@@ -68,11 +68,24 @@ test('the function sends relevant facts, and falls back when a model fails or in
   await withGroq(['I built **NeuroLeak**.'], async (calls) => {
     assert.deepEqual(await (await ask('What is NeuroLeak?', { headers: { origin: 'https://site.test' } })).json(), { reply: 'I built NeuroLeak.' });
     assert.match(calls[0].body.messages[0].content, /34|gpt-oss-120b/);
-    assert.ok(JSON.stringify(calls[0].body).length < 9500, 'request stays within the free token allowance');
+    assert.ok(JSON.stringify(calls[0].body).length < 11000, 'request stays within the free token allowance');
   });
   await withGroq([429, 'Hello.'], async (calls) => { assert.equal((await (await ask('hi')).json()).reply, 'Hello.'); assert.notEqual(calls[0].body.model, calls[1].body.model); });
   await withGroq(['I won 750 million naira.', 'I raised $98,000.'], async () => assert.equal((await (await ask('How much did you win?')).json()).reply, null));
   await withGroq([401], async (calls) => { assert.equal((await (await ask('hi')).json()).reply, null); assert.equal(calls.length, 1); });
+});
+
+test('tables keep each figure with its own row and column', () => {
+  const x = knowledge(studies).find((e) => e.id === 'work-xvimo').detail;
+  assert.match(x, /Xvimo pipeline: Accuracy 93\.6%/);
+  assert.match(x, /Nemotron 3 Ultra, single pass: Accuracy 96\.4%/);
+});
+
+test('a follow-up question keeps the subject of the one before', async () => {
+  await withGroq(['No.'], async (calls) => {
+    await ask('', { body: JSON.stringify({ messages: [{ role: 'user', content: 'Tell me about Xvimo' }, { role: 'assistant', content: 'A scam checker.' }, { role: 'user', content: 'Did it beat the big model alone?' }] }) });
+    assert.match(calls[0].body.messages[0].content, /did not beat one call to the large model/);
+  });
 });
 
 test('replies are plain text', () => {

@@ -31,6 +31,15 @@ export const education = [
   },
 ];
 
+// The short timeline on the home page.
+export const path = [
+  ['2021 – 2026', 'University of Ilorin', 'B.Sc. Biochemistry, First Class, 4.85/5.00. Best graduating student in the faculty.'],
+  ['2025', 'Bamise Hospital', 'Industrial training in the diagnostic laboratory.'],
+  ['2025 – present', 'FaceTrust AI', 'Co-founder and COO. Led the team to a ₦50 million grant.'],
+  ['2026', 'Kolekto', 'Data analyst intern, reporting to the CEO.'],
+  ['2026 – present', 'University of the People', 'B.Sc. Computer Science, in progress.'],
+];
+
 export const experience = [
   {
     dates: 'Sep 2025 – present',
@@ -97,11 +106,11 @@ export const recognition = [
   ['kwara-ai-summit', 900, 1125, 'Kwara AI Summit 2.0 poster showing Elijah Adeniji as a hackathon participant, 18 to 19 December 2026', 'Kwara AI Summit 2.0, hackathon participant, December 2026.'],
 ];
 
-// [title, outlet and date, [[link label, url], ...]]
+// [title, outlet and date, [[link label, url], ...], short outlet name]
 export const press = [
-  ['The Future of AI, FaceTrust AI, Human Creativity, and Critical Thinking', 'Interview by Lateefat Akinlade, The Echo Magazine, 16 December 2026', [['Read the interview', 'https://theechomagazinetem.substack.com/p/the-future-of-ai-facetrust-ai-human'], ['Instagram', 'https://www.instagram.com/p/DhAcjXgEczX/']]],
-  ['FaceTrust AI Co-Founder, Adeniji Elijah, Emerges UNILORIN Faculty of Life Sciences Best Graduating Student', 'Interview, Union of Campus Journalists, University of Ilorin, 5 November 2026', [['Read the interview', 'https://unilorinucj.com.ng/facetrust-ai-co-founder-adeniji-elijah-emerges-unilorin-faculty-of-life-sciences-best-graduating-student/'], ['Facebook', 'https://www.facebook.com/61564267725062/posts/122208776222475590/']]],
-  ['UNILORIN Biochemistry Graduate Who Won 5 Scholarships Emerges Best in Faculty, Shares CGPA', 'Article by Victoria Nwahiri, Legit.ng, 26 October 2026', [['Read the article', 'https://www.legit.ng/people/1738022-unilorin-biochemistry-graduate-wins-5-scholarships-emerges-faculty-485-cgpa/']]],
+  ['The Future of AI, FaceTrust AI, Human Creativity, and Critical Thinking', 'Interview by Lateefat Akinlade, The Echo Magazine, 16 December 2026', [['Read the interview', 'https://theechomagazinetem.substack.com/p/the-future-of-ai-facetrust-ai-human'], ['Instagram', 'https://www.instagram.com/p/DhAcjXgEczX/']], 'The Echo Magazine'],
+  ['FaceTrust AI Co-Founder, Adeniji Elijah, Emerges UNILORIN Faculty of Life Sciences Best Graduating Student', 'Interview, Union of Campus Journalists, University of Ilorin, 5 November 2026', [['Read the interview', 'https://unilorinucj.com.ng/facetrust-ai-co-founder-adeniji-elijah-emerges-unilorin-faculty-of-life-sciences-best-graduating-student/'], ['Facebook', 'https://www.facebook.com/61564267725062/posts/122208776222475590/']], 'UCJ Unilorin'],
+  ['UNILORIN Biochemistry Graduate Who Won 5 Scholarships Emerges Best in Faculty, Shares CGPA', 'Article by Victoria Nwahiri, Legit.ng, 26 October 2026', [['Read the article', 'https://www.legit.ng/people/1738022-unilorin-biochemistry-graduate-wins-5-scholarships-emerges-faculty-485-cgpa/']], 'Legit.ng'],
 ];
 
 export const leadership = [
@@ -117,6 +126,14 @@ export const toolkit = [
   ['LLMs and agents', 'Tool calling, MCP servers, RAG, DPO and LoRA, activation steering, red-teaming, evaluation harnesses'],
   ['Biochemistry', 'Lipid and enzyme assays, spectrophotometry, Soxhlet extraction, chromatography, clinical diagnostics, GraphPad and SPSS'],
   ['Data and delivery', 'SQL, Supabase, Power BI, Tableau, FastAPI, Docker, Git, Render, Vercel, technical writing'],
+];
+
+// The moving word field on the home page. Every entry also appears in the toolkit above.
+export const tools = [
+  ['learning', 'Machine learning', ['Python', 'PyTorch', 'CNNs', 'scikit-learn', 'ROC-AUC', 'GPU notebooks']],
+  ['agents', 'LLMs and agents', ['MCP servers', 'RAG', 'DPO', 'LoRA', 'Activation steering', 'Red-teaming', 'Evaluation harnesses', 'Tool calling']],
+  ['bench', 'Biochemistry', ['Enzyme assays', 'Chromatography', 'Spectrophotometry', 'Soxhlet extraction', 'Clinical diagnostics', 'GraphPad', 'SPSS']],
+  ['delivery', 'Data and delivery', ['SQL', 'Supabase', 'Power BI', 'Tableau', 'FastAPI', 'Docker', 'Git', 'Render', 'Vercel']],
 ];
 
 // [group, [[image, title, issuer, date], ...]]

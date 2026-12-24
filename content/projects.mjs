@@ -7,6 +7,14 @@ export const areas = {
 };
 const gh = 'https://github.com/DataGuy-Eterniti/';
 
+// Home page cards: a real screenshot or figure for each project that has one.
+export const shots = {
+  neuroleak: 'neuroleak-claimed-actual', xvimo: 'xvimo-mcp', 'last-signal': 'last-signal-poster', 'neurofusion-sz': 'neurofusion-epochs',
+  'doomsday-ai': 'doomsday-graph', 'tiny-aya': 'tiny-aya-demo', omnihermes: 'omnihermes-demo', bxaic: 'bxaic-reproduction',
+  'knight-eterniti': 'veritrace-demo', fundflow: 'fundflow-demo', bridger: 'bridger-resolved', biohalora: 'biohalora-performance',
+  necrolab: 'necrolab-demo', axiom: 'axiom-controls', kollykode: 'kollykode-demo',
+};
+
 export const projects = [
   { slug: 'neuroleak', title: 'NeuroLeak', date: 'Nov 2026', areas: ['safety', 'bio'], status: 'Evaluation, open source', page: true, featured: true,
     summary: 'An evaluation that checks whether AI models report honest accuracy when they build medical classifiers. They handle the textbook leak and inherit the hidden one.',

@@ -32,3 +32,15 @@ export const artifacts = [
   ['tiny-aya-safety-dpo-adapter', 'LoRA adapter for Cohere Tiny Aya Earth', 'Model', 'https://huggingface.co/Eterniti/tiny-aya-safety-dpo-adapter'],
   ['neuroleak-eval', 'Six tasks, code-based grader and full model transcripts', 'Evaluation', 'https://github.com/DataGuy-Eterniti/neuroleak-eval'],
 ];
+
+// The research carousel on the home page.
+// word: shown large when there is no published figure to use.
+export const deck = [
+  { title: 'NeuroFusion-SZ', status: 'Independent research, ongoing', image: 'neurofusion-participants', text: 'Schizophrenia classification from structural MRI, and why a 0.80 ROC-AUC was not a working classifier.', link: ['Read the case study', '~/work/neurofusion-sz/'] },
+  { title: 'Garden egg and heart risk', status: 'Manuscript under review', word: 'Lipids', text: manuscripts[0][0] + '. Not yet published.', link: ['See all manuscripts', '~/research/'] },
+  { title: 'Tiny Aya safety steering', status: 'Technical article, November 2026', image: 'tiny-aya-steering', text: 'Calibrated safety alignment and layer-targeted steering for a 3.35B multilingual model. Not peer reviewed.', link: ['Read the case study', '~/work/tiny-aya/'] },
+  { title: 'The African AI compute divide', status: 'Accepted, February 2027', word: 'Compute', text: talks[0][0] + '. ' + talks[0][1] + '.', link: ['See all conferences', '~/research/'] },
+  { title: 'B-XAIC reproduction', status: 'Reproduction study, preliminary', image: 'bxaic-controls', text: 'A molecular explainability benchmark, reproduced across 210,000 evaluations. Random noise scored as well as its best explainer on one metric.', link: ['Read the case study', '~/work/bxaic/'] },
+  { title: 'Hibiscus and clove', status: 'Manuscript under review', word: 'Hibiscus', text: manuscripts[1][0] + '. Not yet published.', link: ['See all manuscripts', '~/research/'] },
+  { title: 'Reproducible MRI pipelines', status: 'Abstract accepted, subject to revisions', word: 'MRI', text: talks[1][0] + '. ' + talks[1][1] + '.', link: ['See all conferences', '~/research/'] },
+];

@@ -6,6 +6,7 @@ export default {
     ['Answers that carry their evidence', `<p>The document system returns only the files needed to support an answer. VeriTrace returns source URLs with each answer, and declines to answer when the page does not support one.</p>`],
     ['Built to keep running', `<p>Models stay loaded between requests, unreadable files are parsed in isolated workers so one bad document cannot stop the rest, and rule-based fallbacks keep the output format predictable.</p>`],
   ],
+  demo: ['veritrace', 'veritrace-demo', 960, 720, 'VeriTrace build log, 56 seconds', 'Building VeriTrace on an AMD GPU, with captions on screen. No sound.'],
   limits: ['Ten public samples are a check, not a benchmark. Hidden competition scores are not reported here.', 'VeriTrace GPU timings come from an earlier revision. The README records the corrected container as not yet verified on a GPU.'],
   links: { Repository: 'https://github.com/DataGuy-Eterniti/knight-eterniti' },
 };

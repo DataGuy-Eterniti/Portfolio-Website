@@ -11,7 +11,10 @@ import { person } from '../content/profile.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-export async function build({ out = join(root, 'dist'), siteUrl = process.env.SITE_URL } = {}) {
+// Netlify sets URL to the site's main address, including a custom domain.
+const defaultUrl = process.env.SITE_URL || (process.env.NETLIFY && process.env.URL);
+
+export async function build({ out = join(root, 'dist'), siteUrl = defaultUrl } = {}) {
   if (siteUrl && !siteUrl.endsWith('/')) siteUrl += '/';
   const { trials } = JSON.parse(await readFile(join(root, 'content/data/neuroleak-trials.json'), 'utf8'));
   await rm(out, { recursive: true, force: true });
@@ -51,5 +54,5 @@ export async function build({ out = join(root, 'dist'), siteUrl = process.env.SI
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const t = performance.now();
   const list = await build();
-  console.log(`Built ${list.length} pages in ${Math.round(performance.now() - t)} ms${process.env.SITE_URL ? '' : ' (no SITE_URL: canonical, sitemap and social image omitted)'}`);
+  console.log(`Built ${list.length} pages in ${Math.round(performance.now() - t)} ms${defaultUrl ? '' : ' (no SITE_URL: canonical, sitemap and social image omitted)'}`);
 }

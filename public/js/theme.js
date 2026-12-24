@@ -1,7 +1,7 @@
-// Runs before first paint so the saved or system theme never flashes.
+// Runs before first paint so the saved theme never flashes.
 (function () {
+  document.documentElement.classList.add('js');
   var saved = null;
   try { saved = localStorage.getItem('eterniti-theme'); } catch (e) {}
-  var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
 })();

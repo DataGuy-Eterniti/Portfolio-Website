@@ -1,11 +1,11 @@
 const root = document.documentElement;
 
-// Theme toggle. Follows the system until the visitor chooses.
+// Theme toggle. The site is dark until the visitor chooses light.
 const toggle = document.querySelector('[data-theme-toggle]');
 const paint = () => {
   const dark = root.dataset.theme === 'dark';
   toggle.setAttribute('aria-pressed', String(dark));
-  document.querySelector('meta[name=theme-color]').content = dark ? '#111714' : '#f3f5f1';
+  document.querySelector('meta[name=theme-color]').content = dark ? '#000000' : '#ffffff';
 };
 toggle.hidden = false;
 paint();
@@ -14,12 +14,6 @@ toggle.addEventListener('click', () => {
   try { localStorage.setItem('eterniti-theme', root.dataset.theme); } catch {}
   paint();
 });
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-  try { if (localStorage.getItem('eterniti-theme')) return; } catch {}
-  root.dataset.theme = e.matches ? 'dark' : 'light';
-  paint();
-});
-
 // Project filter. The chosen area lives in the URL so it can be shared.
 const filters = document.querySelector('[data-filters]');
 if (filters) {

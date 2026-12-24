@@ -50,10 +50,10 @@ $env:SITE_URL = "https://your-domain.example/"; npm run build
 
 Designed, directed and owned by Adeniji Elijah Adetomiwa. AI assistance: Claude Code was used as a development tool.
 
-Typefaces: Big Shoulders Display, Instrument Serif and Schibsted Grotesk, SIL Open Font License (`public/fonts/OFL.txt`).
+Typefaces: Big Shoulders Display, Instrument Serif and Inter, SIL Open Font License (`public/fonts/OFL.txt`).
 
 ## Design
 
-Black, white, greys and one green (`#76b900`). Big Shoulders Display carries the headings, Instrument Serif the italic lines and Schibsted Grotesk the text; all three are self-hosted under the SIL Open Font License. The dark theme is the default and visitors can switch to light.
+Forest greens built around one bright green (`#76b900`). Big Shoulders Display carries the headings, Instrument Serif the italic lines and Inter the text; all three are self-hosted under the SIL Open Font License.
 
-The toolkit, project pile and research carousel on the home page are ordinary lists in the HTML. `public/js/motion.js` animates them, with pause buttons, and leaves the lists still for visitors who ask for reduced motion.
+The dark theme is the default; the switch is in the footer. The toolkit, project pile and research carousel on the home page are ordinary lists in the HTML. `public/js/motion.js` animates them, with pause buttons, and leaves the lists still for visitors who ask for reduced motion.

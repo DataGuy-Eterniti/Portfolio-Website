@@ -1,0 +1,13 @@
+export default {
+  lede: 'An independent reproduction of a molecular explainability benchmark, followed by a question the original did not ask: how would pure noise score?',
+  facts: { Role: 'Sole author of the reproduction and robustness study', Context: 'NeurIPS 2026 × ML Intern Reproduction Hackathon', Scale: '7 tasks, 6 explainers, 210,000 graph evaluations on CPU', Tools: 'PyTorch Geometric, Captum, RDKit', 'AI assistance': 'Used and documented in the repository' },
+  figure: ['bxaic-controls', 1910, 1007, 'Bar charts comparing synthetic controls with six explainers. On the null-explanation metric, constant attributions score 1.00, uniform noise 0.98 and PGMExplainer 0.98. On structural explanation every control sits at 0.50.', 'Left, the null-explanation metric rewards uninformative output. Right, the structural metric puts the same controls at chance.'],
+  sections: [
+    ['What reproduced', `<p>I used the authors’ seven released checkpoints and matched every stored F1 exactly. On the null-explanation metric, PGMExplainer reached 0.978 against a published 0.979, and the gap to the gradient methods held. The pre-set falsification criterion was not triggered.</p>`],
+    ['What only partly reproduced', `<p>Structural scores agreed closely for Saliency, 0.838 against 0.85, and less well elsewhere: Deconvolution gave 0.556 against 0.81. Some gradient scores differed from the paper by up to 0.30 on single tasks, although those methods are deterministic.</p>`],
+    ['Noise as a control', `<p>Uniform random attributions scored 0.982 on the null-explanation metric, slightly above the best real explainer. Shuffling attributions within a molecule changed none of 136,428 outcomes.</p><p class="pull">A high null-explanation score, on its own, is not evidence that an explainer understood the model.</p>`],
+  ],
+  figures: [['bxaic-reproduction', 1531, 866, 'Paired bars of published and reproduced null-explanation scores for six explainers, averaged over seven tasks. PGMExplainer is 0.98 in both.', 'Published against reproduced null-explanation scores, mean and standard deviation over seven tasks.']],
+  limits: ['Preliminary and not peer reviewed. A clarification request to the original authors was open when the report was written.', 'One data split and one checkpoint per task.', 'SubgraphX was not run because its code is not in the released repository.', 'Similar scores do not show that PGMExplainer and noise are equivalent.'],
+  links: { Repository: 'https://github.com/DataGuy-Eterniti/bxaic-repro-neurips2026', Report: 'https://github.com/DataGuy-Eterniti/bxaic-repro-neurips2026/blob/main/reports/REPORT.md', 'Original paper': 'https://arxiv.org/abs/2505.22252' },
+};

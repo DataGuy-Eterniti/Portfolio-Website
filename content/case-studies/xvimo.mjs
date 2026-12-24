@@ -1,0 +1,15 @@
+export default {
+  lede: 'Forward a suspicious message and get a verdict, the reasons and the evidence before you send money. Built for people who live on WhatsApp and have seconds to decide.',
+  facts: { Role: 'Founder and sole developer', Context: 'Nebius × NVIDIA Global AI Hackathon, October 2026', Languages: 'English, Pidgin, Yoruba, Hausa and Igbo', Tools: 'Nemotron 3, FastAPI, Tavily, MCP, Postgres' },
+  figure: ['xvimo-mcp', 1896, 874, 'MCP Inspector showing Xvimo’s check_message tool returning a likely-scam verdict with confidence 0.95, type ponzi, and a plain-language reason.', 'Xvimo called as a tool from MCP Inspector. The same engine serves the web demo and WhatsApp.'],
+  sections: [
+    ['How a check runs', `<ol class="steps"><li><b>Triage.</b> A small model returns a structured verdict in about a second and settles roughly half of all messages.</li><li><b>Routing.</b> Code decides what happens next. The small model may raise an alarm alone, but it may never clear a risky message alone.</li><li><b>Investigation.</b> A larger agent searches the web and official Nigerian regulators, then replies in the user’s language.</li><li><b>Citation check.</b> Any URL the agent did not actually retrieve is removed.</li></ol>`],
+    ['Benchmark', `<p>330 labelled Nigerian messages, 169 scam and 161 legitimate.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Benchmark results"><table><thead><tr><th scope="col">System</th><th scope="col">Accuracy</th><th scope="col">Scams caught</th><th scope="col">False alarms</th><th scope="col">Time</th></tr></thead><tbody>
+    <tr><th scope="row">Nemotron 3 Ultra, single pass</th><td>96.4%</td><td>98.8%</td><td>6.2%</td><td>1.7 s</td></tr><tr><th scope="row">Nemotron 3 Nano, single pass</th><td>93.6%</td><td>95.9%</td><td>8.7%</td><td>1.2 s</td></tr><tr class="mark"><th scope="row">Xvimo pipeline</th><td>93.6%</td><td>97.6%</td><td>10.6%</td><td>7.1 s</td></tr></tbody></table></div>
+    <p>My full pipeline did not beat one call to the large model on accuracy. What it adds is evidence: sources, regulator lookups and a reason someone can act on. That costs time and more false alarms.</p>`],
+    ['What I changed', `<p>Tuning the prompt to cut false alarms made the model lenient on real scams. Moving the final “is this safe?” decision for risky topics out of the model and into code fixed both.</p>`],
+    ['Privacy', `<p>Messages are not stored in full, screenshots are not stored, and WhatsApp users are kept as the last four digits plus a salted hash.</p>`],
+  ],
+  limits: ['Yoruba, Hausa and Igbo have only four benchmark messages each, so results there prove very little.', 'Some benchmark messages were constructed from documented patterns, not collected.', 'A revised agent has not had a complete final benchmark run.', 'The demo runs on a free server that sleeps when idle and can take about a minute to wake.'],
+  links: { 'Live demo': 'https://xvimo.onrender.com', Repository: 'https://github.com/DataGuy-Eterniti/xvimo', NaijaScamBench: 'https://huggingface.co/datasets/Eterniti/NaijaScamBench' },
+};

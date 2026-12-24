@@ -4,7 +4,14 @@ import * as profile from '../../content/profile.mjs';
 import * as research from '../../content/research.mjs';
 import { projects, areas, hardware } from '../../content/projects.mjs';
 
-export const plain = (html) => String(html).replace(/<\/(p|li|tr|h\d|td|th)>/g, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+const strip = (html) => html.replace(/<[^>]+>/g, '').trim();
+/** Spells a table out row by row, so a figure keeps its row and column name. */
+const spell = (table) => {
+  const cells = (row) => [...row.matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/gs)].map((m) => strip(m[1]));
+  const [head, ...rows] = [...table.matchAll(/<tr[^>]*>(.*?)<\/tr>/gs)].map((m) => cells(m[1]));
+  return ` ${rows.map(([name, ...values]) => `${name}: ${values.map((v, i) => `${head[i + 1]} ${v}`).join(', ')}.`).join(' ')} `;
+};
+export const plain = (html) => String(html).replace(/<table.*?<\/table>/gs, spell).replace(/<\/(p|li|tr|h\d|td|th)>/g, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
 const keep = (e) => ({ ...e, text: plain(e.text), ...(e.detail && { detail: plain(e.detail) }) });
 
 /** `text` is a finished answer. `detail` is extra context for the model only. `studies` maps slug to case study. */
@@ -29,7 +36,7 @@ export function knowledge(studies = {}) {
   return list.map(keep);
 }
 
-const detail = (s) => s && [s.lede, ...Object.entries(s.facts).map(([k, v]) => `${k}: ${v}.`), ...s.sections.map(([h, b]) => `${h}: ${b}`), `Limits: ${s.limits.join(' ')}`].join(' ');
+const detail = (s) => s && [s.lede, ...Object.entries(s.facts).map(([k, v]) => `${k}: ${v}.`), `Limits: ${s.limits.join(' ')}`, ...s.sections.map(([h, b]) => `${h}: ${b}`)].join(' ');
 
 /** What the browser needs to answer on its own. */
 export const forBrowser = (list) => list.filter((e) => !e.context).map(({ id, title, keys, text, url }) => ({ id, title, keys, text, url }));

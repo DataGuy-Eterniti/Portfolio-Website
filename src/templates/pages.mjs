@@ -2,7 +2,7 @@ import { esc, ext, figure, person as photo, picture, video } from './helpers.mjs
 import { claimedActual, trialTable } from './chart.mjs';
 import * as profile from '../../content/profile.mjs';
 import * as research from '../../content/research.mjs';
-import { projects, areas } from '../../content/projects.mjs';
+import { projects, areas, shots } from '../../content/projects.mjs';
 
 const { person } = profile;
 const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
@@ -12,20 +12,52 @@ const chartFigure = (trials, extra) => `<figure class="hero-fig">${claimedActual
 
 const row = (p) => `<li class="row" data-areas="${p.areas.join(' ')}"><div class="row-main"><h2>${titleLink(p)}</h2><p>${esc(p.summary)}</p></div><div class="row-meta"><p>${esc(p.status)}</p><p>${esc(p.date)}</p><p class="areas">${p.areas.map((a) => areas[a]).join(', ')}</p>${Object.keys(p.links).length ? `<p class="links">${Object.entries(p.links).map(([l, h]) => ext(l, h).replace('<span class="sr">', `<span class="sr"> for ${esc(p.title)}`)).join('')}</p>` : ''}</div></li>`;
 
+/** Section heading: heavy line, then a serif line in the accent colour. */
+const shout = (id, big, small, aside = '') => `<header class="sec"><h2 class="shout" id="${id}">${big} <em>${small}</em></h2>${aside ? `<div class="aside">${aside}</div>` : ''}</header>`;
+const chips = (label, items) => `<div class="filters" role="group" aria-label="${label}" hidden>${items.map(([k, l], i) => `<button type="button" data-pick="${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div>`;
+const pause = (what) => `<button class="ctl" type="button" data-pause hidden><span data-label>Pause</span> <span>${what}</span></button>`;
+
+const card = (p) => `<li class="shot" data-areas="${p.areas.join(' ')}"><a href="~/work/${p.slug}/"><span class="shot-top"><strong>${esc(p.title)}</strong><span>${esc(p.status)}</span></span><img src="~/img/work/${shots[p.slug]}-640.webp" alt="" loading="lazy" decoding="async"></a>
+<template><div class="dossier-img"><img src="~/img/work/${shots[p.slug]}-1280.webp" alt=""></div><div class="dossier-text"><h2 class="shout" id="dossier-title">${esc(p.title)}</h2><p class="serif">${esc(p.status)}, ${esc(p.date)}</p><p>${esc(p.summary)}</p><p class="tags">${p.areas.map((a) => `<span>${areas[a]}</span>`).join('')}</p><p class="actions"><a class="btn" href="~/work/${p.slug}/">Read the case study</a></p><p class="links">${Object.entries(p.links).map(([l, h]) => ext(l, h)).join('')}</p></div></template></li>`;
+
+const paper = (d, i, all) => `<li class="paper" data-title="${esc(d.title)}" data-status="${esc(d.status)}"><div class="paper-in"><div class="front">${d.image ? `<img src="~/img/work/${d.image}-640.webp" alt="" loading="lazy" decoding="async">` : `<p class="word" aria-hidden="true">${d.word}</p>`}<div><h3>${d.title}</h3><p>${d.status}</p><button type="button" data-flip hidden>Details<span class="sr"> about ${d.title}</span></button></div></div>
+<div class="back"><p class="when">${i + 1} of ${all.length}</p><p>${d.text}</p><p><a class="btn" href="${d.link[1]}">${d.link[0]}<span class="sr">: ${d.title}</span></a></p><button type="button" data-flip hidden>Turn back<span class="sr">: ${d.title}</span></button></div></div></li>`;
+
 export function home({ trials }) {
-  const lead = bySlug['neurofusion-sz'];
-  const rest = projects.filter((p) => p.featured && !['neurofusion-sz', 'neuroleak'].includes(p.slug));
-  return `<section class="hero wrap"><div class="hero-text"><h1>${person.name}</h1><p class="role">${person.role}.</p><p>I build AI systems and investigate where they fail. My work covers model evaluation, safety, agents, and computational approaches to neurological disease.</p><p>I hold a First Class degree in Biochemistry from the University of Ilorin and co-founded FaceTrust AI.</p><p class="actions"><a class="btn" href="~/work/">See the work</a><a class="btn quiet" href="${person.cv}" download>Download CV</a></p></div>
-<div class="hero-photo">${photo('people/portrait-green', [400, 800], 800, 1000, 'Elijah Adeniji in a green double-breasted suit, arms folded', { eager: true, sizes: '(min-width: 900px) 400px, 88vw' })}</div></section>
-<section class="wrap band" aria-labelledby="sel"><div class="head"><h2 id="sel">Selected work</h2><p><a href="~/work/">All ${projects.length} projects</a></p></div>
-<article class="lead evidence">${chartFigure(trials, `Two AI models built brain-scan classifiers and reported how accurate they were. Filled points claimed more than they achieved.`)}<div><h3>${titleLink(bySlug.neuroleak)}</h3><p>${bySlug.neuroleak.summary}</p><p class="meta">${bySlug.neuroleak.status}</p></div></article>
-<article class="lead"><a class="plate" href="~/work/${lead.slug}/" tabindex="-1" aria-hidden="true">${picture('neurofusion-epochs', 1110, 615, '', { sizes: '(min-width: 900px) 600px, 94vw' })}</a><div><h3>${titleLink(lead)}</h3><p>${lead.summary}</p><p class="meta">${lead.status}</p></div></article>
-<ul class="pairs">${rest.map((p) => `<li><h3>${titleLink(p)}</h3><p>${p.summary}</p><p class="meta">${p.status}</p></li>`).join('')}</ul></section>
-<section class="wrap band" aria-labelledby="q"><div class="head"><h2 id="q">Questions I am working on</h2><p><a href="~/research/">Papers, talks and data</a></p></div>
-<dl class="questions">${research.questions.map(([q, a]) => `<div><dt>${q}</dt><dd>${a}</dd></div>`).join('')}</dl></section>
-<section class="venture" aria-labelledby="ft"><div class="wrap"><div><h2 id="ft">FaceTrust AI</h2><p>I am co-founder and COO of a Nigerian identity-verification company. I led our team to ₦50 million in equity-free funding from the Federal Ministry of Education, one of 45 ventures chosen from more than 30,000 applicants.</p><dl class="figures"><div><dt>Institutions</dt><dd>5</dd></div><div><dt>Faces enrolled</dt><dd>200+</dd></div><div><dt>Verifications</dt><dd>1,000+</dd></div></dl><p class="small">Company figures, December 2026. <a href="~/work/facetrust/">My role at FaceTrust AI</a></p></div>${photo('people/facetrust-portrait', [400, 800], 800, 1000, 'Elijah Adeniji in a FaceTrust AI T-shirt in front of company banners', { sizes: '(min-width: 900px) 352px, 88vw' })}</div></section>
-<section class="wrap band" aria-labelledby="bg"><div class="head"><h2 id="bg">Background</h2><p><a href="~/about/">Full experience and awards</a></p></div>
-<dl class="brief"><div><dt>Education</dt><dd>B.Sc. Biochemistry, First Class, CGPA 4.85/5.00. Overall Best Graduating Student in the department and the Faculty of Life Sciences, 2026.</dd></div><div><dt>Studying now</dt><dd>B.Sc. Computer Science, University of the People.</dd></div><div><dt>Recent roles</dt><dd>Hinansho, Kolekto and Codveda Technologies in AI, systems and data. Laboratory training at Bamise Hospital.</dd></div><div><dt>In the press</dt><dd>The Echo Magazine, UCJ Unilorin and Legit.ng, October to December 2026. <a href="~/about/#press">Read the coverage</a></dd></div><div><dt>Next talk</dt><dd>The African AI Compute Divide, Howard University African Studies International Conference, February 2027.</dd></div></dl></section>`;
+  const piled = Object.keys(shots).map((s) => bySlug[s]);
+  const rows = ['Build — Measure — Break — Repeat — ', 'Evidence — Agents — Safety — Biology — ', 'Question — Test — Report — Limit — '];
+  return `<section class="hero stage" aria-label="Introduction"><div class="disc" aria-hidden="true"></div>
+<p class="giant"><span>Biochemist turned</span> <strong>AI engineer</strong></p>
+<img class="figure" src="~/img/people/cutout-suit-760.webp" srcset="~/img/people/cutout-suit-440.webp 440w, ~/img/people/cutout-suit-760.webp 760w" sizes="(min-width: 900px) 440px, 78vw" width="760" height="1299" alt="Elijah Adeniji in a green double-breasted suit, arms folded" fetchpriority="high">
+<div class="nameplate"><h1>${person.name}</h1><p>Known online as ${person.brand}</p></div>
+<div class="hero-left"><p class="motto">Build it. <em>Then try to</em> break it.</p><p>I build AI systems and investigate where they fail, from model evaluation and agents to neurological disease.</p></div>
+<div class="hero-right"><h2>Now</h2><ul><li><strong>Co-founder and COO</strong>FaceTrust AI</li><li><strong>B.Sc. Computer Science</strong>University of the People</li><li><strong>Next talk, February 2027</strong>Howard University African Studies conference</li></ul></div>
+<div class="hero-bar"><span>${person.location}</span><p class="actions"><a class="btn" href="#work">See the work</a><a class="btn quiet" href="${person.cv}" download>Download CV</a></p><span class="hero-award">Best graduating student, Life Sciences, 2026</span></div></section>
+
+<section class="wrap band story"><div><h2 class="shout small">The path <em>so far.</em></h2><ol class="zig">${profile.path.map(([d, t, n]) => `<li><div><p class="when">${d}</p><h3>${t}</h3><p>${n}</p></div></li>`).join('')}</ol></div>
+<div class="story-text"><h2 class="shout">Trained <em>in the lab.</em></h2><p class="serif">I trained as a biochemist and taught myself to build AI systems. The two meet in one habit: build the thing, then try hard to break it.</p><p>I hold a First Class degree in Biochemistry from the University of Ilorin, where I finished as the best graduating student in the Faculty of Life Sciences. I care most about models used in science and medicine, and about people in places where AI arrives faster than its safeguards.</p>
+<blockquote><p>“I keep adding to who I am through the process of learning, even if it’s the slightest of knowledge.”</p><footer>From my interview in <a href="~/about/#press">The Echo Magazine</a></footer></blockquote><p><a href="~/about/">Full experience and awards</a></p></div></section>
+
+<section class="stage tools" aria-labelledby="tools" data-field><div class="wrap">${shout('tools', 'The toolkit', 'bench to browser.', `<p class="num">${profile.tools.flatMap((t) => t[2]).length}</p><p>tools and methods I have used in study, internships and the projects below.</p>`)}
+<div class="bar">${chips('Filter tools', [['all', 'All'], ...profile.tools.map(([k, l]) => [k, l])])}${pause('motion')}</div></div>
+<ul class="field">${profile.tools.flatMap(([k, , list]) => list.map((t) => `<li data-areas="${k}">${t}</li>`)).join('')}</ul></section>
+
+<section class="work-band" aria-labelledby="work" data-pile><div class="wrap">${shout('work', 'The work', 'and its limits.', `<p class="num">${projects.length}</p><p>projects, each labelled with the stage it has actually reached. <a href="~/work/">See all of them</a></p>`)}
+<div class="bar">${chips('Filter projects', [['all', 'All'], ...Object.entries(areas)])}${pause('motion')}</div></div>
+<div class="pile"><div class="rows-bg" aria-hidden="true">${rows.map((r) => `<p><span>${r.repeat(2)}</span><span>${r.repeat(2)}</span></p>`).join('')}</div><ul class="shots">${piled.map(card).join('')}</ul></div>
+<dialog class="dossier" aria-labelledby="dossier-title"><form method="dialog"><button class="ctl">Close</button></form><div data-dossier></div></dialog></section>
+
+<section class="wrap band" aria-labelledby="sel">${shout('sel', 'Claimed', 'is not achieved.')}
+<article class="lead evidence">${chartFigure(trials, `Two AI models built brain-scan classifiers and reported how accurate they were. Filled points claimed more than they achieved.`)}<div><h3>${titleLink(bySlug.neuroleak)}</h3><p>${bySlug.neuroleak.summary}</p><p class="meta">${bySlug.neuroleak.status}</p></div></article></section>
+
+<section class="stage research" aria-labelledby="papers" data-deck><div class="wrap">${shout('papers', 'Research', 'in the open.', `<p>Studies, manuscripts and talks. None has appeared in a peer-reviewed journal yet, and each card says where it stands.</p><p><a href="~/research/">Papers, talks and data</a></p>`)}
+<ul class="papers">${research.deck.map(paper).join('')}</ul>
+<div class="player" hidden><p><strong data-now></strong><span data-state></span></p><div><button type="button" data-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr">Previous card</span></button><button type="button" class="play" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3"/><path class="i-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span class="sr" data-label>Pause</span></button><button type="button" data-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr">Next card</span></button></div><p class="pos" data-pos></p></div></div></section>
+
+<section class="venture" aria-labelledby="ft"><div class="wrap"><div><h2 class="shout" id="ft">50 million naira <em>and a team behind it.</em></h2><p>I am co-founder and COO of FaceTrust AI, a Nigerian identity-verification company. I led our team to equity-free funding from the Federal Ministry of Education, one of 45 ventures chosen from more than 30,000 applicants.</p><dl class="figures"><div><dt>Institutions</dt><dd>5</dd></div><div><dt>Faces enrolled</dt><dd>200+</dd></div><div><dt>Verifications</dt><dd>1,000+</dd></div></dl><p class="small">Company figures, December 2026. <a href="~/work/facetrust/">My role at FaceTrust AI</a></p></div>${photo('people/cutout-facetrust', [380, 759], 759, 971, 'Elijah Adeniji in a FaceTrust AI T-shirt, hands clasped', { sizes: '(min-width: 900px) 440px, 80vw' })}</div></section>
+
+<section class="wrap band" aria-labelledby="pr">${shout('pr', 'In the press', 'October to December 2026.')}
+<ul class="outlets">${profile.press.map(([t, m, [[l, u]], outlet]) => `<li><h3>${outlet}</h3><p>${t}</p><p>${ext(l, u).replace('<span class="sr">', `<span class="sr"> in ${outlet}`)}</p></li>`).join('')}</ul></section>`;
 }
 
 export function work() {
@@ -64,7 +96,7 @@ export function researchPage() {
 export function about() {
   const p = profile;
   return `<div class="wrap page"><header class="intro bio"><div><h1>About</h1><p>I trained as a biochemist and taught myself to build AI systems. The two meet in one habit: build the thing, then try hard to break it.</p><p>I care most about models used in science and medicine, and about people in places where AI arrives faster than its safeguards. I am from Ilorin, Nigeria, and work online as ${person.brand}.</p><p class="actions"><a class="btn" href="${person.cv}" download>Download CV</a></p></div>
-<img class="portrait" src="~/img/portrait-640.webp" srcset="~/img/portrait-320.webp 320w, ~/img/portrait-640.webp 518w" sizes="(min-width: 760px) 300px, 60vw" width="518" height="622" alt="Elijah Adeniji in a grey suit and blue tie"></header>
+<div class="portrait"><img src="~/img/people/cutout-grey-448.webp" width="448" height="795" alt="Elijah Adeniji in a grey suit and blue tie"></div></header>
 <section class="part" aria-labelledby="a1"><h2 id="a1">Education</h2><div>${timeline(p.education)}<div class="gallery two"><figure>${photo('people/graduation', [400, 800], 800, 1340, 'Elijah Adeniji seated in a green suit beside a University of Ilorin graduation gown and cap', { sizes: '(min-width: 640px) 290px, 90vw' })}<figcaption>Graduation, University of Ilorin, 2026.</figcaption></figure><figure>${photo('people/graduation-friends', [400, 770], 770, 700, 'Four graduates in suits and University of Ilorin sashes, with Elijah Adeniji on the right', { sizes: '(min-width: 640px) 480px, 90vw' })}<figcaption>With close friends at graduation. I am on the right.</figcaption></figure></div></div></section>
 <section class="part" aria-labelledby="a2"><h2 id="a2">Experience</h2>${timeline(p.experience)}</section>
 <section class="part" aria-labelledby="a3"><h2 id="a3">Honours and awards</h2><div><ol class="ledger">${p.honours.map(([d, t, n, f]) => `<li><span class="when">${d}</span><div><h3>${t}</h3><p>${n}${f ? `. <a href="~/img/certificates/${f}.webp">Certificate<span class="sr"> for ${t}</span></a>` : ''}</p></div></li>`).join('')}</ol><div class="gallery">${p.recognition.map(([n, w, h, alt, cap]) => `<figure>${photo(`recognition/${n}`, [400, 900], w, h, alt, { sizes: '(min-width: 640px) 260px, 60vw' })}<figcaption>${cap}</figcaption></figure>`).join('')}</div></div></section>

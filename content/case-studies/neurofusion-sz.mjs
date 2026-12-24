@@ -1,6 +1,6 @@
 export default {
   lede: 'A PyTorch pipeline that classifies schizophrenia from structural MRI. Its most useful result so far is a clear explanation of why it does not work yet.',
-  facts: { Role: 'Independent researcher: data pipeline, model, experiments and reports', Data: 'OpenNeuro ds000030: 175 participants, 44,800 slices', Tools: 'PyTorch, NumPy, Kaggle Tesla T4', Status: 'Research stage. Not a diagnostic tool.' },
+  facts: { Role: 'Independent researcher: data pipeline, model, experiments and reports', Data: 'OpenNeuro ds000030: 175 participants, 44,800 slices', Tools: 'PyTorch, NumPy, NVIDIA Tesla T4 on Kaggle', Status: 'Research stage. Not a diagnostic tool.' },
   figure: ['neurofusion-epochs', 1110, 615, 'Line chart of validation sensitivity, specificity and ROC-AUC over five epochs. Sensitivity and specificity swing between near 0 and near 1 while ROC-AUC stays between 0.69 and 0.83.', 'Sensitivity and specificity trade places between epochs while ROC-AUC barely moves. Day 7 report, 26 October 2026.'],
   sections: [
     ['Splitting people, not slices', `<p>Each participant contributes 256 slices, and slices from one brain are near-duplicates. Splitting by slice would let the model recognise people. I split by participant, 122 for training, 26 for validation and 27 for test, and check for zero overlap.</p>`],

@@ -1,6 +1,6 @@
 export default {
   lede: 'Can a small language model learn to solve biochemistry problems if every training answer is checked by an independent solver? On my test, barely.',
-  facts: { Role: 'Team lead', Context: 'Halo post-training competition 2026, run by White Circle', Model: 'Qwen3-4B-Instruct with a LoRA adapter', Training: '2,000 synthetic problems, one H200 GPU', 'AI assistance': 'Used and disclosed in the project README' },
+  facts: { Role: 'Team lead', Context: 'Halo post-training competition 2026, run by White Circle', Model: 'Qwen3-4B-Instruct with a LoRA adapter', Training: '2,000 synthetic problems on one NVIDIA H200, 9.65 GiB peak memory', 'AI assistance': 'Used and disclosed in the project README' },
   figure: ['biohalora-performance', 2400, 1350, 'Bar chart of accuracy for the base model and two trained versions. On scientific sets all are near 8 to 11 percent. On general reasoning the second version reaches about 23 percent against 2 percent for the base.', 'Exploratory sets, base model against two trained versions. The large gain is in general reasoning, not in science.'],
   sections: [
     ['What I built', `<p>I used Halo, White Circle’s open-source training framework, unchanged. My work is the layer on top: a generator for five kinds of biochemical problem, a reference solver that recomputes every answer with units, a frozen test set, and paired evaluation.</p>`],

@@ -40,7 +40,7 @@ test('every page has one h1, a unique title, a description and a main landmark',
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${url} h1 count`);
     titles.add(html.match(/<title>(.+?)<\/title>/)[1]);
     assert.match(html, /<meta name="description" content="[^"]{10,170}">/, `${url} description`);
-    assert.match(html, /<html lang="en">/);
+    assert.match(html, /<html lang="en"[^>]*>/);
     assert.match(html, /<main id="main"/);
     assert.ok(!html.includes('~/'), `${url} has an unresolved path`);
     assert.ok(!/undefined|\[object Object\]/.test(html), `${url} has a template leak`);
@@ -98,8 +98,8 @@ test('the site stays small', async () => {
   assert.ok(videos.every((v) => v < 5e6), 'each video stays under 5 MB');
   assert.ok(total - video < 4.5e6, `dist without video is ${total - video} bytes`);
   assert.ok(video < 24e6, `video is ${video} bytes`);
-  const shell = (await Promise.all(['index.html', 'site.css', 'js/site.js', 'js/theme.js', 'fonts/schibsted-grotesk-latin.woff2'].map((f) => size(join(dist, f))))).reduce((a, b) => a + b);
-  assert.ok(shell < 110e3, `home page shell is ${shell} bytes`);
+  const shell = (await Promise.all(['index.html', 'site.css', 'js/site.js', 'js/theme.js', 'js/motion.js', 'fonts/schibsted-grotesk-latin.woff2', 'fonts/big-shoulders-display-900-latin.woff2', 'fonts/instrument-serif-italic-latin.woff2'].map((f) => size(join(dist, f))))).reduce((a, b) => a + b);
+  assert.ok(shell < 190e3, `home page shell is ${shell} bytes`);
 });
 
 test('a release build adds canonical URLs and a sitemap, and works under a subpath', async () => {

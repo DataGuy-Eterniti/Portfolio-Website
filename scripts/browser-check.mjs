@@ -78,7 +78,7 @@ async function checkPage(tab, path) {
     await tab.scheme(scheme);
     for (const width of [320, 375, 768, 1024, 1440]) {
       await tab.size(width);
-      if (width === 320) await tab.goto(path);
+      if (width === 320) { await tab.goto(path); await tab.eval(`document.documentElement.dataset.theme = '${scheme}'`); }
       const over = await tab.eval('document.documentElement.scrollWidth - innerWidth');
       expect(over <= 0, `${path} overflows by ${over}px at ${width}px (${scheme})`);
       if (width === 375 || width === 1440) {
@@ -113,11 +113,11 @@ async function checkBehaviour(tab) {
   expect((await visible()) === projects.length, 'filter: unknown area falls back to all');
 
   await tab.goto('/');
-  expect((await tab.eval('document.documentElement.dataset.theme')) === 'light', 'theme: follows a light system');
+  expect((await tab.eval('document.documentElement.dataset.theme')) === 'dark', 'theme: dark at first');
   await tab.eval(`document.querySelector('[data-theme-toggle]').click()`);
   await tab.goto('/about/');
-  expect((await tab.eval('document.documentElement.dataset.theme')) === 'dark', 'theme: choice persists across pages');
-  expect((await tab.eval(`document.querySelector('[data-theme-toggle]').getAttribute('aria-pressed')`)) === 'true', 'theme: toggle state');
+  expect((await tab.eval('document.documentElement.dataset.theme')) === 'light', 'theme: choice persists across pages');
+  expect((await tab.eval(`document.querySelector('[data-theme-toggle]').getAttribute('aria-pressed')`)) === 'false', 'theme: toggle state');
 
   await tab.goto('/');
   await tab.key('Tab', 'Tab', 9);
@@ -125,6 +125,38 @@ async function checkBehaviour(tab) {
   await tab.key('Enter', 'Enter', 13);
   await sleep(100);
   expect((await tab.eval('document.activeElement.id')) === 'main', 'keyboard: skip link moves focus to main');
+
+  // Home page motion.
+  const pos = (sel) => tab.eval(`document.querySelector('${sel}').style.transform`);
+  const see = (sel) => tab.eval(`document.querySelector('${sel}').scrollIntoView({ block: 'center', behavior: 'instant' })`);
+  for (const [box, item] of [['[data-field]', '.field li'], ['[data-pile]', '.shot']]) {
+    await see(box === '[data-pile]' ? '.pile' : '.field'); await sleep(400);
+    const a = await pos(item); await sleep(300);
+    expect(a !== (await pos(item)), `${box}: moves`);
+    await tab.eval(`document.querySelector('${box} [data-pause]').click()`); await sleep(100);
+    const b = await pos(item); await sleep(300);
+    expect(b === (await pos(item)), `${box}: pause stops it`);
+    const [k, n] = await tab.eval(`(() => { const s = document.querySelector('${box}'), b = s.querySelectorAll('[data-pick]')[2]; b.click(); return [b.dataset.pick, [...s.querySelectorAll('${item}')].filter((i) => !i.hidden).length]; })()`);
+    expect(n === (await tab.eval(`[...document.querySelectorAll('${box} ${item}')].filter((i) => i.dataset.areas.split(' ').includes('${k}')).length`)) && n > 0, `${box}: filter`);
+    await tab.eval(`document.querySelector('${box} [data-pick=all]').click()`);
+  }
+  await tab.shot('pile');
+  await tab.eval(`document.querySelector('.shot > a').click()`);
+  expect(await tab.eval(`document.querySelector('dialog').open && document.querySelector('dialog h2').textContent.length > 0`), 'pile: a card opens its summary');
+  await tab.shot('dossier');
+  await tab.key('Escape', 'Escape', 27); await sleep(100);
+  expect(!(await tab.eval(`document.querySelector('dialog').open`)), 'pile: Escape closes the summary');
+  await see('.papers');
+  await tab.eval(`document.querySelector('[data-next]').click()`);
+  expect((await tab.eval(`document.querySelector('[data-pos]').textContent`)).startsWith('2 /'), 'deck: next');
+  await tab.eval(`document.querySelector('.paper:not([inert]) .front [data-flip]').click()`); await sleep(900);
+  expect(await tab.eval(`!!document.activeElement.closest('.flipped .back')`), 'deck: turning a card moves focus to its back');
+  await tab.shot('deck-back');
+  await tab.cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await tab.goto('/');
+  expect(await tab.eval(`!document.querySelector('.field.live, .pile.live') && document.querySelector('.player').classList.contains('paused')`), 'reduced motion: nothing moves on its own');
+  await tab.cdp('Emulation.setEmulatedMedia', { features: [] });
+  await tab.goto('/');
 
   const at = await tab.eval(`(() => { const p = document.querySelector('.chart .overclaim'); p.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = p.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
   await tab.cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: at[0], y: at[1] });

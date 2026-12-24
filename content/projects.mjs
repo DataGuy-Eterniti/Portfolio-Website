@@ -8,6 +8,14 @@ export const areas = {
 };
 const gh = 'https://github.com/DataGuy-Eterniti/';
 
+// GPU work with recorded results. [hardware, software, project slug, what ran, recorded result]
+export const hardware = [
+  ['AMD Instinct MI300X', 'ROCm 10.0', 'knight-eterniti', 'An 8B vision model reading plates and signs', '0.26 to 0.46 s per image, 18.8 GB peak'],
+  ['AMD Radeon PRO W7900D', 'ROCm 7.2', 'knight-eterniti', 'VeriTrace, answering questions from live web pages', '2.60 s per model request'],
+  ['NVIDIA H200', 'LoRA post-training', 'biohalora', 'A 4B model trained on 2,000 biochemistry problems', '9.65 GiB peak'],
+  ['NVIDIA Tesla T4', 'PyTorch', 'neurofusion-sz', 'A CNN trained on 44,800 brain MRI slices', '0.80 validation ROC-AUC, not yet a working classifier'],
+];
+
 // Home page cards: a real screenshot or figure for each project that has one.
 export const shots = {
   neuroleak: 'neuroleak-claimed-actual', xvimo: 'xvimo-mcp', 'last-signal': 'last-signal-poster', 'neurofusion-sz': 'neurofusion-epochs',

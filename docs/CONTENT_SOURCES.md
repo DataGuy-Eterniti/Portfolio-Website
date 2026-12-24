@@ -9,9 +9,9 @@ Every number on the site should trace to a row here. Checked 24 December 2026.
 | Honours and leadership | Profile brief; USAII finalist status from the project brief |
 | FaceTrust AI grant: ₦50M, 45 of 30,000+ applicants | Profile brief and CV |
 | Certificates: titles, issuers and dates | Read from the documents in `archive/certificates/` and from the owner's private certificates folder, which is not in version control |
-| Bamise Hospital, March to August 2025 | Month of completion confirmed by the owner; the year follows the CVs, which all say 2025 |
+| Bamise Hospital, March to August 2025 | End date confirmed by the owner; start month from the CVs |
 | FaceTrust AI usage: 5 institutions, 200+ faces, 1,000+ verifications | Reported by the owner, 24 December 2026; not independently audited |
-| Scholar of the Year; Cardtonic scholarship; Kwara AI Summit | Award image, scholars' announcement and participant poster supplied by the owner |
+| Scholar of the Year; Cardtonic scholarship; Kwara AI Summit | Award confirmed by the owner, whose image of the plaque was restyled with AI; scholars' announcement and participant poster supplied by the owner |
 | Sons of God Foundation scholarship | Award letter, 20 November 2025 (private) |
 | Student-society talks | Event posters. The Growth Lab poster gives 26 April without a year; 2026 is taken from the file date |
 | NeuroLeak tasks, results and grader validation | [`neuroleak-eval`](https://github.com/DataGuy-Eterniti/neuroleak-eval) README and `results/outcomes.md` |

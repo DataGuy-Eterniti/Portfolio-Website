@@ -24,10 +24,11 @@ test('every internal link, image and script resolves', () => {
     for (const ref of [...refs, ...sets]) {
       if (/^(https?:|mailto:|tel:)/.test(ref)) continue;
       if (ref.startsWith('#')) { if (!html.includes(`id="${ref.slice(1)}"`)) missing.push(`${url} -> ${ref}`); continue; }
-      let target = posix.join(posix.dirname(url), ref);
-      if (ref.startsWith('/')) target = ref;
+      const [path, hash] = ref.split('#');
+      let target = path.startsWith('/') ? path : posix.join(posix.dirname(url), path);
       if (target.endsWith('/')) target += 'index.html';
       if (!existsSync(join(dist, target))) missing.push(`${url} -> ${ref}`);
+      else if (hash && !pages.find((p) => p.url === target)?.html.includes(`id="${hash}"`)) missing.push(`${url} -> ${ref}`);
     }
   }
   assert.deepEqual(missing, []);

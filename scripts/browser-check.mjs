@@ -64,7 +64,16 @@ async function openTab() {
   };
   tab.size = (width, height = 900) => cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 });
   tab.scheme = (v) => cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: v }] });
-  tab.goto = async (path) => { const p = new Promise((ok) => { loaded = ok; }); await cdp('Page.navigate', { url: base + path }); await p; await tab.eval('document.fonts.ready.then(() => 1)'); };
+  tab.goto = async (path) => {
+    // A load event can go missing when several browsers run at once: try twice, then fail.
+    for (let attempt = 1; ; attempt++) {
+      const load = new Promise((ok) => { loaded = () => ok(true); });
+      await cdp('Page.navigate', { url: base + path });
+      if (await Promise.race([load, sleep(12000, false, { ref: false })])) break;
+      if (attempt === 2) throw new Error(`${path} did not finish loading`);
+    }
+    await tab.eval('document.fonts.ready.then(() => 1)');
+  };
   tab.key = async (key, code = key, vk = 0) => { for (const type of ['keyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', { type, key, code, windowsVirtualKeyCode: vk, ...(key === 'Enter' && type === 'keyDown' && { text: '\r' }) }); };
   tab.shot = async (name, full = false) => { if (!shots) return; const { data } = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: full }); await writeFile(join(shots, `${name}.png`), Buffer.from(data, 'base64')); };
   return tab;

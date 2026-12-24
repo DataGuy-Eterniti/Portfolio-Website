@@ -56,6 +56,14 @@ test('external links are safe and use https', () => {
   }
 });
 
+test('every page offers a WhatsApp chat with an opening message', () => {
+  for (const { url, html } of pages) {
+    const link = new URL(html.match(/class="wa" href="([^"]+)"/)[1]);
+    assert.equal(link.origin + link.pathname, `https://wa.me/${person.phone.replace(/\D/g, '')}`, url);
+    assert.equal(link.searchParams.get('text'), person.whatsapp, url);
+  }
+});
+
 test('project data is consistent', () => {
   assert.equal(new Set(projects.map((p) => p.slug)).size, projects.length);
   for (const p of projects) {
@@ -95,7 +103,7 @@ test('the NeuroLeak chart data matches the published totals', async () => {
 test('no other phone numbers, secrets or private repository names are published', async () => {
   const text = (await Promise.all(files.filter((f) => /\.(html|js|css|svg|json|txt)$/.test(f)).map((f) => readFile(f, 'utf8')))).join('\n')
     // The one number approved for publication.
-    .replaceAll(person.phone, '').replaceAll(person.phone.replaceAll(' ', ''), '');
+    .replaceAll(person.phone, '').replaceAll(person.phone.replaceAll(' ', ''), '').replaceAll(person.phone.replace(/\D/g, ''), '');
   assert.doesNotMatch(text, /\+?234[\s\d()-]{8,}|\b0[789][01]\d[\s-]?\d{3}[\s-]?\d{4}\b/);
   assert.doesNotMatch(text, /ghp_|github_pat_|hf_[A-Za-z0-9]{20}|sk-[A-Za-z0-9-]{20}|AKIA[0-9A-Z]{16}|-----BEGIN/);
   assert.doesNotMatch(text, /[a-z]+-private\b/);

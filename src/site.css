@@ -253,7 +253,7 @@ blockquote footer{color:var(--soft);margin-top:.7rem;font-size:.9375rem}
 .hero-left{grid-area:2/1/3/2;justify-self:start;margin-left:max(2.5rem,50vw - 42rem)}
 .hero-right{grid-area:2/3/3/4;justify-self:end;margin-right:max(2.5rem,50vw - 42rem)}
 .hero-bar{grid-area:3/1/4/4;padding-block:.9rem;align-items:center}
-.hero-bar .ctl{position:absolute;right:max(2.5rem,50vw - 42rem)}
+.hero-bar .ctl{position:absolute;right:max(5.5rem,50vw - 42rem)}
 .story{grid-template-columns:1fr 1fr;gap:5rem}
 .zig::before{left:calc(50% - 1px)}
 .zig li{padding:0;width:calc(50% - 1.75rem)}
@@ -363,6 +363,9 @@ thead th{color:var(--soft);border-color:var(--soft)}
 .themes svg{display:block}
 .helix{grid-area:h;justify-self:center;width:min(34rem,100%);overflow:hidden;height:auto;display:block;margin-bottom:-1px}
 .ha{fill:#f6faef}.hb{fill:#76b900}.hr{fill:#3f7016}
+.wa{position:fixed;z-index:6;right:1rem;bottom:1rem;width:3.25rem;height:3.25rem;padding:.75rem;border-radius:50%;background:#25d366;color:#0b2a14;box-shadow:0 0 0 2px #0b2a14,0 6px 18px #0006}
+.wa:hover{background:#5fe690}
+.wa svg{display:block}
 .band-foot{height:3.5rem;background:radial-gradient(60% 300% at 20% 0,#a9e33a,transparent 70%),radial-gradient(50% 260% at 82% 100%,#4f8600,transparent 70%),#76b900}
 @media(prefers-reduced-motion:no-preference){.helix.run g{animation:helix 4.5s steps(54) both}@keyframes helix{to{transform:translateX(-18px)}}}
 
@@ -383,4 +386,4 @@ thead th{color:var(--soft);border-color:var(--soft)}
 .portrait{width:18.75rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(forced-colors:active){.pt.overclaim{fill:Highlight}.filters [aria-pressed=true]{outline:3px solid Highlight}}
-@media print{.top,.skip,.filters,.actions{display:none}body{background:#fff;color:#000}}
+@media print{.wa,.top,.skip,.filters,.actions{display:none}body{background:#fff;color:#000}}

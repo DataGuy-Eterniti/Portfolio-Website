@@ -8,6 +8,8 @@ export const person = {
   location: 'Ilorin, Nigeria',
   email: 'adenijielijah2003@gmail.com',
   phone: '+234 808 012 1362',
+  // The message visitors start with when they open a WhatsApp chat.
+  whatsapp: 'Hello Elijah, I found you through your portfolio. My name is ',
   cv: '~/cv/Elijah-Adeniji-CV.pdf',
   links: {
     GitHub: 'https://github.com/DataGuy-Eterniti',

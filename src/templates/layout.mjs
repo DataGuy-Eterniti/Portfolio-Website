@@ -2,6 +2,7 @@ import { esc } from './helpers.mjs';
 import { icons, helix } from './icons.mjs';
 import { person } from '../../content/profile.mjs';
 
+const whatsapp = `https://wa.me/${person.phone.replace(/\D/g, '')}?text=${encodeURIComponent(person.whatsapp)}`;
 const nav = [['work', 'Work'], ['research', 'Research'], ['about', 'About']];
 
 export function layout({ title, description, section = '', path, body, siteUrl, jsonld, noindex }) {
@@ -40,12 +41,13 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 <main id="main" tabindex="-1">${body}</main>
 <footer class="foot stage" id="contact" tabindex="-1">
 <div class="foot-cols"><div><h2>Write to me</h2><p><a class="mail" href="mailto:${person.email}">${person.email}</a></p></div><div><h2>Call me</h2><p><a class="mail" href="tel:${person.phone.replaceAll(' ', '')}">${person.phone}</a></p></div><div><h2>Open to</h2><p>Research and engineering work in AI safety, evaluation and computational biology.</p></div></div>
-<div class="foot-main"><ul class="social">${Object.entries(person.links).map(([l, h]) => `<li><a href="${h}" target="_blank" rel="noopener">${icons[l]}<span class="sr">${l} (opens in a new tab)</span></a></li>`).join('')}<li><a href="mailto:${person.email}">${icons.mail}<span class="sr">Email</span></a></li><li><a href="tel:${person.phone.replaceAll(' ', '')}">${icons.phone}<span class="sr">Phone</span></a></li></ul>
+<div class="foot-main"><ul class="social">${Object.entries(person.links).map(([l, h]) => `<li><a href="${h}" target="_blank" rel="noopener">${icons[l]}<span class="sr">${l} (opens in a new tab)</span></a></li>`).join('')}<li><a href="${whatsapp}" target="_blank" rel="noopener">${icons.WhatsApp}<span class="sr">WhatsApp (opens in a new tab)</span></a></li><li><a href="mailto:${person.email}">${icons.mail}<span class="sr">Email</span></a></li><li><a href="tel:${person.phone.replaceAll(' ', '')}">${icons.phone}<span class="sr">Phone</span></a></li></ul>
 <a class="cv" href="${person.cv}" download>${icons.download}<span>Download CV</span></a>
 ${helix()}
 <p class="legal">${person.fullName} ©&nbsp;2026<br>${person.location}</p>
 <div class="themes" role="group" aria-label="Colour theme" hidden>${['system', 'light', 'dark'].map((t) => `<button type="button" data-theme-set="${t}" aria-pressed="false">${icons[t]}<span class="sr">${t[0].toUpperCase() + t.slice(1)} theme</span></button>`).join('')}</div></div>
-<div class="band-foot" aria-hidden="true"></div></footer>
+<div class="band-foot" aria-hidden="true"></div>
+<a class="wa" href="${whatsapp}" target="_blank" rel="noopener">${icons.WhatsApp}<span class="sr">Message me on WhatsApp (opens in a new tab)</span></a></footer>
 </body>
 </html>`;
 }

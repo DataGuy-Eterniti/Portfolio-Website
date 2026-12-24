@@ -4,13 +4,23 @@ import { readFile } from 'node:fs/promises';
 import { dirname, extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// The assistant's function, so the preview works like the live site.
+import assistant from '../netlify/functions/eterniti.mjs';
+
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.pdf': 'application/pdf', '.xml': 'application/xml', '.txt': 'text/plain' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.pdf': 'application/pdf', '.xml': 'application/xml', '.txt': 'text/plain' };
 
 export function serve(port = 4173) {
   const server = createServer(async (req, res) => {
     try {
       let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+      if (path === '/api/eterniti') {
+        const chunks = [];
+        for await (const c of req) chunks.push(c);
+        const answer = await assistant(new Request(`http://${req.headers.host}${path}`, { method: req.method, headers: req.headers, ...(chunks.length && { body: Buffer.concat(chunks) }) }));
+        res.writeHead(answer.status, { 'content-type': 'application/json' });
+        return res.end(await answer.text());
+      }
       if (path.endsWith('/')) path += 'index.html';
       const file = normalize(join(dist, path));
       if (!file.startsWith(dist + sep)) throw new Error('outside dist');

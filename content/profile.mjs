@@ -139,6 +139,10 @@ export const certificates = [
     ['wipo-dl101', 'General Course on Intellectual Property (DL-101)', 'WIPO Academy', 'Nov 2024'],
   ]],
   ['Professional development', [
+    ['kolekto', 'Data Analyst internship, six months', 'Kolekto', 'Aug 2026'],
+    ['u-inspire', 'Leadership Skills and Web Development, 12-week programme', 'University of Ilorin, U-INSPIRE', '2026'],
+    ['fucap-volunteer', 'Future-X Campus Ambassadors career seminar, volunteer', 'Unilever Nigeria and UNICEF GenU 9JA', 'Aug 2026'],
+    ['udara-ambassador', 'Ambassador, The Udara Project', 'The Udara Project', 'Jun 2026'],
     ['alx-foundations', 'Professional Foundations', 'ALX', 'Oct 2024'],
   ]],
 ];

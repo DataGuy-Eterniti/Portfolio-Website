@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { layout } from '../src/templates/layout.mjs';
 import * as pages from '../src/templates/pages.mjs';
 import { projects } from '../content/projects.mjs';
+import { knowledge, forBrowser } from '../src/assistant/knowledge.mjs';
+import { greeting, notice, suggestions, unknown } from '../content/assistant.mjs';
 import { person } from '../content/profile.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -21,6 +23,9 @@ export async function build({ out = join(root, 'dist'), siteUrl = defaultUrl } =
   await cp(join(root, 'public'), out, { recursive: true });
   const css = await readFile(join(root, 'src/site.css'), 'utf8');
   await writeFile(join(out, 'site.css'), css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n{2,}/g, '\n').trimStart());
+
+  await cp(join(root, 'src/assistant/search.mjs'), join(out, 'js/search.js'));
+  await writeFile(join(out, 'eterniti.json'), JSON.stringify({ greeting, notice, suggestions, unknown, entries: forBrowser(knowledge()) }));
 
   const personLd = { '@context': 'https://schema.org', '@type': 'Person', name: person.name, alternateName: [person.fullName, person.brand], jobTitle: person.role, email: `mailto:${person.email}`, ...(siteUrl && { url: siteUrl }), sameAs: Object.values(person.links), alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Ilorin' }, worksFor: { '@type': 'Organization', name: 'FaceTrust AI', url: 'https://facetrustai.com/' }, knowsAbout: ['AI safety', 'Model evaluation', 'Computational biochemistry', 'Neuroimaging', 'AI agents'] };
 

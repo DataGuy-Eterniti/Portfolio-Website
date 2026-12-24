@@ -81,3 +81,11 @@ for (const chart of document.querySelectorAll('[data-chart]')) {
   svg.addEventListener('pointerdown', show);
   svg.addEventListener('pointerleave', clear);
 }
+
+// Eterniti, the assistant, loads only when someone asks for it.
+const ask = document.querySelector('[data-ask]');
+ask.hidden = false;
+ask.addEventListener('click', async () => {
+  ask.disabled = true;
+  try { (await import('./eterniti.js')).open(ask); } catch { location.hash = 'contact'; } finally { ask.disabled = false; }
+});

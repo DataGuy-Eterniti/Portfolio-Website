@@ -15,7 +15,7 @@ export function layout({ title, description, section = '', path, body, siteUrl, 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="author" content="${person.fullName}">
@@ -47,6 +47,7 @@ ${helix()}
 <p class="legal">${person.fullName} ©&nbsp;2026<br>${person.location}</p>
 <div class="themes" role="group" aria-label="Colour theme" hidden>${['system', 'light', 'dark'].map((t) => `<button type="button" data-theme-set="${t}" aria-pressed="false">${icons[t]}<span class="sr">${t[0].toUpperCase() + t.slice(1)} theme</span></button>`).join('')}</div></div>
 <div class="band-foot" aria-hidden="true"></div>
+<button type="button" class="ask" data-ask hidden>Ask Eterniti</button>
 <a class="wa" href="${whatsapp}" target="_blank" rel="noopener">${icons.WhatsApp}<span class="sr">Message me on WhatsApp (opens in a new tab)</span></a></footer>
 </body>
 </html>`;

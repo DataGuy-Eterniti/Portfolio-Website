@@ -10,6 +10,7 @@ export default {
     ['What I changed', `<p>Tuning the prompt to cut false alarms made the model lenient on real scams. Moving the final “is this safe?” decision for risky topics out of the model and into code fixed both.</p>`],
     ['Privacy', `<p>Messages are not stored in full, screenshots are not stored, and WhatsApp users are kept as the last four digits plus a salted hash.</p>`],
   ],
+  demo: ['xvimo', 'xvimo-demo', 720, 900, 'Xvimo mobile demo, 55 seconds', 'Checking messages on a phone, with captions on screen.'],
   limits: ['Yoruba, Hausa and Igbo have only four benchmark messages each, so results there prove very little.', 'Some benchmark messages were constructed from documented patterns, not collected.', 'A revised agent has not had a complete final benchmark run.', 'The demo runs on a free server that sleeps when idle and can take about a minute to wake.'],
   links: { 'Live demo': 'https://xvimo.onrender.com', Repository: 'https://github.com/DataGuy-Eterniti/xvimo', NaijaScamBench: 'https://huggingface.co/datasets/Eterniti/NaijaScamBench' },
 };

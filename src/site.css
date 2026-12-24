@@ -78,6 +78,12 @@ img{max-width:100%;height:auto;display:block}
 .questions a{color:var(--ink)}
 .venture{background:var(--deep);color:var(--deep-ink);padding-block:4.5rem}
 .venture p{max-width:44rem;margin-top:1.1rem;font-size:1.2rem;line-height:1.5}
+.venture .wrap{display:grid;gap:2.5rem}
+.venture img{width:100%;max-width:26rem;border-radius:4px}
+.figures{display:flex;flex-wrap:wrap;gap:1.25rem 3rem;margin-top:2rem}
+.figures div{display:flex;flex-direction:column-reverse}
+.figures dd{font-size:2.25rem;line-height:1.1;font-weight:700;letter-spacing:-.03em}
+.venture .small{font-size:1rem}
 .venture a{text-decoration-color:var(--deep-link)}
 .venture a:hover{color:var(--deep-link)}
 .venture :focus-visible{outline-color:var(--deep-link)}
@@ -173,6 +179,7 @@ html{scroll-padding-top:7.5rem}
 .bio{grid-template-columns:1fr auto;align-items:start}.portrait{width:16rem}}
 @media(min-width:56rem){
 .hero{grid-template-columns:minmax(0,1fr) minmax(0,25rem);align-items:center;gap:4rem;padding-block:3.5rem 5rem}
+.venture .wrap{grid-template-columns:1fr 22rem;align-items:center;gap:4rem}
 .lead{grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center}
 .row{grid-template-columns:1fr 19rem;gap:3rem}
 .part{grid-template-columns:14rem 1fr;gap:3rem}

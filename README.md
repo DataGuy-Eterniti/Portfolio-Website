@@ -50,7 +50,7 @@ $env:SITE_URL = "https://your-domain.example/"; npm run build
 
 Designed, directed and owned by Adeniji Elijah Adetomiwa. AI assistance: Claude Code was used as a development tool.
 
-Typeface: Schibsted Grotesk, SIL Open Font License (`public/fonts/OFL.txt`).
+Typefaces: Big Shoulders Display, Instrument Serif and Schibsted Grotesk, SIL Open Font License (`public/fonts/OFL.txt`).
 
 ## Design
 

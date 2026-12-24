@@ -1,7 +1,8 @@
 // Drives an installed Edge or Chrome over the DevTools protocol.
 // Checks every page for overflow, console errors and axe violations in both
 // themes, then exercises the filter, theme toggle, chart and keyboard path.
-// SHOTS=<dir> also saves screenshots. Pass paths to check only those pages,
+// SHOTS=<dir> also saves screenshots. Pass paths to check only those pages
+// (the interaction checks run when / is among them),
 // e.g. node scripts/browser-check.mjs / /work/
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -36,7 +37,7 @@ ws.addEventListener('message', ({ data }) => {
   if (m.id) { const w = waiting.get(m.id); waiting.delete(m.id); m.error ? w.no(new Error(m.error.message)) : w.ok(m.result); }
   else handlers.get(m.sessionId)?.(m);
 });
-const send = (method, params = {}, sessionId) => new Promise((ok, no) => { waiting.set(++id, { ok, no }); ws.send(JSON.stringify({ id, method, params, sessionId })); });
+const send = (method, params = {}, sessionId) => new Promise((ok, no) => { waiting.set(++id, { ok, no }); setTimeout(() => no(new Error(`${method} did not answer in 45 s`)), 45000).unref(); ws.send(JSON.stringify({ id, method, params, sessionId })); });
 
 const problems = [];
 let checks = 0;
@@ -177,7 +178,7 @@ const started = performance.now();
 try {
   const queue = [...paths];
   const worker = async () => { const tab = await openTab(); for (let p; (p = queue.shift()); ) await checkPage(tab, p).catch((e) => problems.push(`${p}: ${e.message}`)); };
-  await Promise.all([...Array.from({ length: 4 }, worker), openTab().then(checkBehaviour).catch((e) => problems.push(`behaviour: ${e.message}`))]);
+  await Promise.all([...Array.from({ length: 4 }, worker), ...(paths.includes('/') ? [openTab().then(checkBehaviour).catch((e) => problems.push(`behaviour: ${e.message}`))] : [])]);
 } finally {
   await send('Browser.close').catch(() => {});
   await Promise.race([new Promise((ok) => browser.once('exit', ok)), sleep(3000)]);

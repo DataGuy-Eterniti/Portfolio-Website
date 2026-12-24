@@ -35,7 +35,7 @@ export const education = [
 export const path = [
   ['2021 – 2026', 'University of Ilorin', 'B.Sc. Biochemistry, First Class, 4.85/5.00. Best graduating student in the faculty.'],
   ['2025', 'Bamise Hospital', 'Industrial training in the diagnostic laboratory.'],
-  ['2025 – present', 'FaceTrust AI', 'Co-founder and COO. Led the team to a ₦50 million grant.'],
+  ['2025 – present', 'FaceTrust AI', 'Co-founder and COO. Led the team to the ₦50 million Student Venture Capital Grant.'],
   ['2026', 'Kolekto', 'Data analyst intern, reporting to the CEO.'],
   ['2026 – present', 'University of the People', 'B.Sc. Computer Science, in progress.'],
 ];
@@ -45,7 +45,7 @@ export const experience = [
     dates: 'Sep 2025 – present',
     title: 'Co-founder, COO and Project Manager',
     org: 'FaceTrust AI',
-    text: 'Set scope, milestones and KPIs, and coordinate a team across product, biometrics, design, research and communications for an identity-verification venture. Led the team to ₦50 million in equity-free funding.',
+    text: 'Set scope, milestones and KPIs, and coordinate a team across product, biometrics, design, research and communications for an identity-verification venture. Led the team to the Federal Ministry of Education’s Student Venture Capital Grant, ₦50 million in equity-free funding.',
   },
   {
     dates: 'Sep – Nov 2026',

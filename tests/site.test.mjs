@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, posix, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,6 +29,7 @@ test('every internal link, image and script resolves', () => {
       let target = path.startsWith('/') ? path : posix.join(posix.dirname(url), path);
       if (target.endsWith('/')) target += 'index.html';
       if (!existsSync(join(dist, target))) missing.push(`${url} -> ${ref}`);
+      else if (target.endsWith('.svg')) { if (hash && !readFileSync(join(dist, posix.join('/', target)), 'utf8').includes(`id="${hash}"`)) missing.push(`${url} -> ${ref}`); }
       else if (hash && !pages.find((p) => p.url === target)?.html.includes(`id="${hash}"`)) missing.push(`${url} -> ${ref}`);
     }
   }

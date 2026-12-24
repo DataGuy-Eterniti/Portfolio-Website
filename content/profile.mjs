@@ -81,6 +81,7 @@ export const honours = [
   ['2026', 'Scholar of the Year, 2025/2026 session', 'Nigerian Society of Biochemistry Students, University of Ilorin chapter'],
   ['2026', 'Upskill with Cardtonic 4.0 scholarship', 'Selected as a scholar in AI-Powered Full-Stack Engineering'],
   ['2022–25', 'University of Ilorin Scholarship Award', 'Overall best student, three consecutive sessions'],
+  ['2025', 'Sons of God Foundation A500 Scholarship', 'Partial scholarship covering tuition'],
   ['2024–26', 'Stanford AIMI Symposium scholarship', 'Virtual attendance scholarship, awarded three years running'],
   ['2026', 'First runner-up, Unilever × UNICEF FUCAP pitch challenge', 'Team pitch'],
   ['2026', 'Undergraduate finalist, USAII Global AI Hackathon', 'Team Clarity, as team lead'],

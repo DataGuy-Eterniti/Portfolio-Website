@@ -4,3 +4,5 @@ dist/
 .DS_Store
 /reference/
 /CERTIFIED/
+/demo-videos/*
+!/demo-videos/README.md

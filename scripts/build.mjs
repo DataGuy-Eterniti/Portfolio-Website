@@ -19,7 +19,8 @@ export async function build({ out = join(root, 'dist'), siteUrl = defaultUrl } =
   const { trials } = JSON.parse(await readFile(join(root, 'content/data/neuroleak-trials.json'), 'utf8'));
   await rm(out, { recursive: true, force: true });
   await cp(join(root, 'public'), out, { recursive: true });
-  await cp(join(root, 'src/site.css'), join(out, 'site.css'));
+  const css = await readFile(join(root, 'src/site.css'), 'utf8');
+  await writeFile(join(out, 'site.css'), css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n{2,}/g, '\n').trimStart());
 
   const personLd = { '@context': 'https://schema.org', '@type': 'Person', name: person.name, alternateName: [person.fullName, person.brand], jobTitle: person.role, email: `mailto:${person.email}`, ...(siteUrl && { url: siteUrl }), sameAs: Object.values(person.links), alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Ilorin' }, worksFor: { '@type': 'Organization', name: 'FaceTrust AI', url: 'https://facetrustai.com/' }, knowsAbout: ['AI safety', 'Model evaluation', 'Computational biochemistry', 'Neuroimaging', 'AI agents'] };
 

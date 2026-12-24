@@ -6,8 +6,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join, posix, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from '../scripts/build.mjs';
-import { projects, areas } from '../content/projects.mjs';
-import { person } from '../content/profile.mjs';
+import { projects, areas, hardware } from '../content/projects.mjs';
+import { person, toolkit, tools, certificates } from '../content/profile.mjs';
 import { questions } from '../content/research.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -63,6 +63,16 @@ test('project data is consistent', () => {
   }
   const slugs = new Set(projects.map((p) => p.slug));
   for (const [, , refs] of questions) for (const r of refs) assert.ok(slugs.has(r), r);
+});
+
+test('GPU claims point at GPU projects', () => {
+  for (const [name, , slug] of hardware) assert.ok(projects.find((p) => p.slug === slug)?.areas.includes('gpu'), name);
+});
+
+test('the word field and certificates match their sources', () => {
+  const known = toolkit.map(([, v]) => v).join(', ').toLowerCase();
+  for (const [, , list] of tools) for (const t of list) assert.ok(known.includes(t.toLowerCase()), `${t} is missing from the toolkit`);
+  for (const [, list] of certificates) for (const [img] of list) assert.ok(existsSync(join(root, 'public/img/certificates', `${img}.webp`)), img);
 });
 
 test('every case study states its limits and its sources', async () => {

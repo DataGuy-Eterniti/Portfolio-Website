@@ -7,9 +7,10 @@ Every number on the site should trace to a row here. Checked 24 December 2026.
 | Degree, CGPA 4.85/5.00, best graduating student, thesis | Profile brief and CV |
 | Roles and dates | Profile brief and CV; Codveda from the project brief |
 | Honours and leadership | Profile brief; USAII finalist status from the project brief |
-| FaceTrust AI grant: ₦50M, 45 of 30,000+ applicants | Profile brief and CV; [winners page](https://svcg.education.gov.ng/winners) for the 2025 cohort entry; amount also in the UCJ interview; team leadership reported by the owner |
+| FaceTrust AI grant: ₦50M, 45 of 30,000+ applicants | Profile brief and CV; [winners page](https://svcg.education.gov.ng/winners) for the 2025 cohort entry; 404 institutions, 65 finalists, 12-member panel and 45 winners from [Business Post](https://businesspost.ng/education/45-student-led-startups-win-n2-2bn-from-fg-ventures-initiative/); who may apply from [BusinessDay](https://businessday.ng/?p=1058475); amount also in the UCJ interview; team leadership reported by the owner |
 | Press coverage: titles, authors and dates | Read from each published article on 24 December 2026; cover image supplied by the owner |
 | Certificates: titles, issuers and dates | Read from the documents in `archive/certificates/` and from the owner's private certificates folder, which is not in version control |
+| GPU work: hardware, speed and memory | [Knight Eterniti](https://github.com/DataGuy-Eterniti/knight-eterniti) README for the MI300X and W7900D; [BioHaloRa model card](https://huggingface.co/Eterniti/BioHaloRa-V2) and project README for the H200; NeuroFusion-SZ reports for the T4 |
 | Bamise Hospital, March to August 2025 | End date confirmed by the owner; start month from the CVs |
 | FaceTrust AI usage: 5 institutions, 200+ faces, 1,000+ verifications | Reported by the owner, 24 December 2026; not independently audited |
 | Scholar of the Year; Cardtonic scholarship; Kwara AI Summit | Award confirmed by the owner, whose image of the plaque was restyled with AI; scholars' announcement and participant poster supplied by the owner |

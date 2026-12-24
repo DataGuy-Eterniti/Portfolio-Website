@@ -1,6 +1,6 @@
 export default {
   lede: 'Forward a suspicious message and get a verdict, the reasons and the evidence before you send money. Built for people who live on WhatsApp and have seconds to decide.',
-  facts: { Role: 'Founder and sole developer', Context: 'Nebius × NVIDIA Global AI Hackathon, October 2026', Languages: 'English, Pidgin, Yoruba, Hausa and Igbo', Tools: 'Nemotron 3, FastAPI, Tavily, MCP, Postgres' },
+  facts: { Role: 'Founder and sole developer', Context: 'Nebius × NVIDIA Global AI Hackathon, October 2026', 'Xvimo’s own result': '93.6% accuracy, 97.6% of scams caught, 10.6% false alarms', Languages: 'English, Pidgin, Yoruba, Hausa and Igbo', Tools: 'Nemotron 3, FastAPI, Tavily, MCP, Postgres' },
   figure: ['xvimo-mcp', 1896, 874, 'MCP Inspector showing Xvimo’s check_message tool returning a likely-scam verdict with confidence 0.95, type ponzi, and a plain-language reason.', 'Xvimo called as a tool from MCP Inspector. The same engine serves the web demo and WhatsApp.'],
   sections: [
     ['How a check runs', `<ol class="steps"><li><b>Triage.</b> A small model returns a structured verdict in about a second and settles roughly half of all messages.</li><li><b>Routing.</b> Code decides what happens next. The small model may raise an alarm alone, but it may never clear a risky message alone.</li><li><b>Investigation.</b> A larger agent searches the web and official Nigerian regulators, then replies in the user’s language.</li><li><b>Citation check.</b> Any URL the agent did not actually retrieve is removed.</li></ol>`],

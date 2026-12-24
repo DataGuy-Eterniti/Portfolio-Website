@@ -78,6 +78,7 @@ test('the function sends relevant facts, and falls back when a model fails or in
 test('tables keep each figure with its own row and column', () => {
   const x = knowledge(studies).find((e) => e.id === 'work-xvimo').detail;
   assert.match(x, /Xvimo pipeline: Accuracy 93\.6%/);
+  assert.ok(x.indexOf('Xvimo’s own result: 93.6%') < x.indexOf('96.4%') && x.includes('Xvimo’s own result'));
   assert.match(x, /Nemotron 3 Ultra, single pass: Accuracy 96\.4%/);
 });
 

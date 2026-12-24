@@ -37,7 +37,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 </div></header>
 <main id="main" tabindex="-1">${body}</main>
 <footer class="foot"><div class="wrap">
-<div><h2>Get in touch</h2><p>I am looking for research and engineering work in AI safety, evaluation and computational biology.</p><p><a class="mail" href="mailto:${person.email}">${person.email}</a></p></div>
+<div><h2>Get in touch</h2><p>I am looking for research and engineering work in AI safety, evaluation and computational biology.</p><p><a class="mail" href="mailto:${person.email}">${person.email}</a><br><a class="tel" href="tel:${person.phone.replaceAll(' ', '')}">${person.phone}</a></p></div>
 <ul>${Object.entries(person.links).map(([l, h]) => `<li>${ext(l, h)}</li>`).join('')}<li><a href="${person.cv}" download>Download CV (PDF)</a></li></ul>
 <p class="legal">© 2026 ${person.fullName} (${person.brand}), ${person.location}</p>
 </div></footer>

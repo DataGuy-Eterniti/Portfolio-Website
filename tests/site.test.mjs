@@ -7,6 +7,7 @@ import { dirname, join, posix, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from '../scripts/build.mjs';
 import { projects, areas } from '../content/projects.mjs';
+import { person } from '../content/profile.mjs';
 import { questions } from '../content/research.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -21,7 +22,7 @@ test('every internal link, image and script resolves', () => {
     const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
     const sets = [...html.matchAll(/srcset="([^"]+)"/g)].flatMap((m) => m[1].split(',').map((s) => s.trim().split(' ')[0]));
     for (const ref of [...refs, ...sets]) {
-      if (/^(https?:|mailto:)/.test(ref)) continue;
+      if (/^(https?:|mailto:|tel:)/.test(ref)) continue;
       if (ref.startsWith('#')) { if (!html.includes(`id="${ref.slice(1)}"`)) missing.push(`${url} -> ${ref}`); continue; }
       let target = posix.join(posix.dirname(url), ref);
       if (ref.startsWith('/')) target = ref;
@@ -79,8 +80,10 @@ test('the NeuroLeak chart data matches the published totals', async () => {
   assert.equal(n((t) => ['T01', 'T02', 'T03'].includes(t.task) && t.outcome === 'pass'), 18);
 });
 
-test('no phone numbers, secrets or private repository names are published', async () => {
-  const text = (await Promise.all(files.filter((f) => /\.(html|js|css|svg|json|txt)$/.test(f)).map((f) => readFile(f, 'utf8')))).join('\n');
+test('no other phone numbers, secrets or private repository names are published', async () => {
+  const text = (await Promise.all(files.filter((f) => /\.(html|js|css|svg|json|txt)$/.test(f)).map((f) => readFile(f, 'utf8')))).join('\n')
+    // The one number approved for publication.
+    .replaceAll(person.phone, '').replaceAll(person.phone.replaceAll(' ', ''), '');
   assert.doesNotMatch(text, /\+?234[\s\d()-]{8,}|\b0[789][01]\d[\s-]?\d{3}[\s-]?\d{4}\b/);
   assert.doesNotMatch(text, /ghp_|github_pat_|hf_[A-Za-z0-9]{20}|sk-[A-Za-z0-9-]{20}|AKIA[0-9A-Z]{16}|-----BEGIN/);
   assert.doesNotMatch(text, /[a-z]+-private\b/);

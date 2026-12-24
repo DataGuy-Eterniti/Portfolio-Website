@@ -7,6 +7,7 @@ export const person = {
   role: 'AI engineer and computational biochemist',
   location: 'Ilorin, Nigeria',
   email: 'adenijielijah2003@gmail.com',
+  phone: '+234 808 012 1362',
   cv: '~/cv/Elijah-Adeniji-CV.pdf',
   links: {
     GitHub: 'https://github.com/DataGuy-Eterniti',

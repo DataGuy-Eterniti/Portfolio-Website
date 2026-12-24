@@ -122,7 +122,8 @@ export const leadership = [
 ];
 
 export const toolkit = [
-  ['Machine learning', 'Python, PyTorch, CNNs, scikit-learn, participant-level splitting, ROC-AUC, sensitivity and specificity, reproducible GPU notebooks'],
+  ['Machine learning', 'Python, PyTorch, CNNs, scikit-learn, participant-level splitting, ROC-AUC, sensitivity and specificity'],
+  ['GPU computing', 'AMD ROCm, NVIDIA CUDA, GPU notebooks, GPU containers, VRAM profiling, model serving'],
   ['LLMs and agents', 'Tool calling, MCP servers, RAG, DPO and LoRA, activation steering, red-teaming, evaluation harnesses'],
   ['Biochemistry', 'Lipid and enzyme assays, spectrophotometry, Soxhlet extraction, chromatography, clinical diagnostics, GraphPad and SPSS'],
   ['Data and delivery', 'SQL, Supabase, Power BI, Tableau, FastAPI, Docker, Git, Render, Vercel, technical writing'],
@@ -130,7 +131,8 @@ export const toolkit = [
 
 // The moving word field on the home page. Every entry also appears in the toolkit above.
 export const tools = [
-  ['learning', 'Machine learning', ['Python', 'PyTorch', 'CNNs', 'scikit-learn', 'ROC-AUC', 'GPU notebooks']],
+  ['learning', 'Machine learning', ['Python', 'PyTorch', 'CNNs', 'scikit-learn', 'ROC-AUC']],
+  ['gpu', 'GPU computing', ['AMD ROCm', 'NVIDIA CUDA', 'GPU notebooks', 'GPU containers', 'VRAM profiling', 'Model serving']],
   ['agents', 'LLMs and agents', ['MCP servers', 'RAG', 'DPO', 'LoRA', 'Activation steering', 'Red-teaming', 'Evaluation harnesses', 'Tool calling']],
   ['bench', 'Biochemistry', ['Enzyme assays', 'Chromatography', 'Spectrophotometry', 'Soxhlet extraction', 'Clinical diagnostics', 'GraphPad', 'SPSS']],
   ['delivery', 'Data and delivery', ['SQL', 'Supabase', 'Power BI', 'Tableau', 'FastAPI', 'Docker', 'Git', 'Render', 'Vercel']],

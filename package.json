@@ -1,0 +1,16 @@
+{
+  "name": "eterniti-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Personal research and engineering site of Elijah Adeniji",
+  "author": "Adeniji Elijah Adetomiwa",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && node scripts/serve.mjs",
+    "test": "node scripts/build.mjs && node --test tests/*.test.mjs",
+    "test:browser": "node scripts/build.mjs && node scripts/browser-check.mjs"
+  },
+  "devDependencies": { "axe-core": "^4.10.0" }
+}

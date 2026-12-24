@@ -59,7 +59,7 @@ export const projects = [
   { slug: 'kollykode', title: 'KollyKode', date: 'Oct 2026', areas: ['agents', 'applied'], status: 'Solo hackathon build', page: true,
     summary: 'An agent that writes, runs and fixes its own analysis code in a network-locked sandbox to turn a messy receivables ledger into a recovery plan.',
     links: { Code: gh + 'kollykode' } },
-  { slug: 'necrolab', title: 'NecroLab AI', date: 'Dec 2026', areas: ['bio', 'applied'], status: 'Open source',
+  { slug: 'necrolab', title: 'NecroLab AI', date: 'Dec 2026', areas: ['bio', 'applied'], status: 'Open source', page: true,
     summary: 'Data-quality diagnostics, human-approved cleaning and statistics for imperfect experimental datasets, with an audit trail for every change.',
     links: { Code: gh + 'necrolab-ai' } },
   { slug: 'prs', title: 'Schizophrenia polygenic risk', date: 'Jul 2026', areas: ['bio'], status: 'Methods demonstration, simulated cohort',

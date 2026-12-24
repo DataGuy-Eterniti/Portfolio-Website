@@ -24,7 +24,8 @@ test('every internal link, image and script resolves', () => {
     for (const ref of [...refs, ...sets]) {
       if (/^(https?:|mailto:|tel:)/.test(ref)) continue;
       if (ref.startsWith('#')) { if (!html.includes(`id="${ref.slice(1)}"`)) missing.push(`${url} -> ${ref}`); continue; }
-      const [path, hash] = ref.split('#');
+      const [address, hash] = ref.split('#');
+      const path = address.split('?')[0];
       let target = path.startsWith('/') ? path : posix.join(posix.dirname(url), path);
       if (target.endsWith('/')) target += 'index.html';
       if (!existsSync(join(dist, target))) missing.push(`${url} -> ${ref}`);

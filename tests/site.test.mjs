@@ -98,7 +98,7 @@ test('the site stays small', async () => {
   assert.ok(videos.every((v) => v < 5e6), 'each video stays under 5 MB');
   assert.ok(total - video < 4.5e6, `dist without video is ${total - video} bytes`);
   assert.ok(video < 24e6, `video is ${video} bytes`);
-  const shell = (await Promise.all(['index.html', 'site.css', 'js/site.js', 'js/theme.js', 'js/motion.js', 'fonts/schibsted-grotesk-latin.woff2', 'fonts/big-shoulders-display-900-latin.woff2', 'fonts/instrument-serif-italic-latin.woff2'].map((f) => size(join(dist, f))))).reduce((a, b) => a + b);
+  const shell = (await Promise.all(['index.html', 'site.css', 'js/site.js', 'js/theme.js', 'js/motion.js', 'fonts/inter-latin.woff2', 'fonts/big-shoulders-display-900-latin.woff2', 'fonts/instrument-serif-italic-latin.woff2'].map((f) => size(join(dist, f))))).reduce((a, b) => a + b);
   assert.ok(shell < 190e3, `home page shell is ${shell} bytes`);
 });
 
@@ -110,6 +110,6 @@ test('a release build adds canonical URLs and a sitemap, and works under a subpa
     assert.match(await read('work/neuroleak/index.html'), /rel="canonical" href="https:\/\/example\.com\/sub\/work\/neuroleak\/"/);
     assert.match(await read('404.html'), /href="\/sub\/site\.css"/);
     assert.equal((await read('sitemap.xml')).match(/<loc>/g).length, pages.length - 1);
-    assert.ok(existsSync(join(out, 'img/og.png')));
+    assert.ok(existsSync(join(out, 'img/og.jpg')));
   } finally { await rm(out, { recursive: true, force: true }); }
 });

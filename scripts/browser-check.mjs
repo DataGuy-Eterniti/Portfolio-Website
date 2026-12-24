@@ -115,10 +115,10 @@ async function checkBehaviour(tab) {
 
   await tab.goto('/');
   expect((await tab.eval('document.documentElement.dataset.theme')) === 'dark', 'theme: dark at first');
-  await tab.eval(`document.querySelector('[data-theme-toggle]').click()`);
+  await tab.eval(`document.querySelector('[data-theme-set=light]').click()`);
   await tab.goto('/about/');
   expect((await tab.eval('document.documentElement.dataset.theme')) === 'light', 'theme: choice persists across pages');
-  expect((await tab.eval(`document.querySelector('[data-theme-toggle]').getAttribute('aria-pressed')`)) === 'false', 'theme: toggle state');
+  expect((await tab.eval(`document.querySelector('[data-theme-set=light]').getAttribute('aria-pressed')`)) === 'true', 'theme: toggle state');
 
   await tab.goto('/');
   await tab.key('Tab', 'Tab', 9);
@@ -127,6 +127,14 @@ async function checkBehaviour(tab) {
   await sleep(100);
   expect((await tab.eval('document.activeElement.id')) === 'main', 'keyboard: skip link moves focus to main');
 
+  // The opening screen must stay readable on short and wide windows.
+  await tab.goto('/'); await sleep(2300);
+  for (const [w, h] of [[1280, 540], [1196, 585], [1280, 620], [1366, 660], [1024, 700], [900, 800], [1440, 900], [1920, 940], [2560, 1300], [390, 844], [320, 640]]) {
+    await tab.size(w, h); await sleep(80);
+    const hits = await tab.eval(`(() => { const box = (s) => document.querySelector('.hero ' + s).getBoundingClientRect(); const parts = ['.giant', '.hero-left', '.hero-right', '.hero-bar'].map((s) => [s, box(s)]); parts.push(['h1', box('h1')]); const out = []; parts.forEach(([a, p], i) => parts.slice(i + 1).forEach(([b, q]) => { if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) out.push(a + ' over ' + b); })); return out.join(', '); })()`);
+    expect(!hits, `hero at ${w}x${h}: ${hits}`);
+  }
+  await tab.size(1280);
   // Home page motion.
   const pos = (sel) => tab.eval(`document.querySelector('${sel}').style.transform`);
   const see = (sel) => tab.eval(`document.querySelector('${sel}').scrollIntoView({ block: 'center', behavior: 'instant' })`);

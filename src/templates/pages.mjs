@@ -55,6 +55,7 @@ export function researchPage() {
 <section class="part" aria-labelledby="r2"><h2 id="r2">Manuscripts</h2><div><p class="hint">Neither has been published yet.</p><ul class="entries">${research.manuscripts.map((m) => entry(...m)).join('')}</ul></div></section>
 <section class="part" aria-labelledby="r3"><h2 id="r3">Technical writing</h2><ul class="entries">${research.writing.map(([t, m, u]) => entry(ext(t, u), m)).join('')}</ul></section>
 <section class="part" aria-labelledby="r4"><h2 id="r4">Conferences</h2><ul class="entries">${research.talks.map(([t, v, s]) => entry(t, `${v}. ${s}.`)).join('')}${entry('Stanford AIMI Symposium', 'Virtual attendance scholarship, 2024, 2025 and 2026.')}</ul></section>
+<section class="part" aria-labelledby="r6"><h2 id="r6">Speaking</h2><ul class="entries">${research.appearances.map((a) => entry(...a)).join('')}</ul></section>
 <section class="part" aria-labelledby="r5"><h2 id="r5">Open data and models</h2><ul class="entries">${research.artifacts.map(([t, d, k, u]) => entry(ext(t, u), `${k}. ${d}.`)).join('')}</ul></section></div>`;
 }
 

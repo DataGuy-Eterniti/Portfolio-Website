@@ -20,6 +20,11 @@ export const talks = [
   ['Toward Reproducible Deep Learning Pipelines for Schizophrenia Detection from Structural MRI', 'International Research Conference on Neurohealth, 2026', 'Abstract accepted, subject to revisions'],
 ];
 
+export const appearances = [
+  ['Metabolism Meets Money', 'Invited speaker, Nigerian Society of Biochemistry Students, Lagos State University. Online, 8 May 2026.'],
+  ['Biochem Empower and Lead: The Growth Lab', 'Speaker, Nigerian Society of Biochemistry Students, University of Ilorin. Online, April 2026.'],
+];
+
 export const artifacts = [
   ['NaijaScamBench', '180 shareable messages for testing scam detection in Nigerian contexts', 'Dataset', 'https://huggingface.co/datasets/Eterniti/NaijaScamBench'],
   ['curated-cohere-safety-dpo', '80 preference pairs with provenance manifest', 'Dataset', 'https://huggingface.co/datasets/Eterniti/curated-cohere-safety-dpo'],

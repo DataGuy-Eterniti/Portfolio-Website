@@ -15,7 +15,7 @@ export const figure = ([name, w, h, alt, caption], opts) =>
 
 /** Self-hosted video. Nothing downloads until the visitor presses play. */
 export const video = ([src, poster, w, h, label, caption]) =>
-  `<figure class="plate"><video controls preload="none" playsinline width="${w}" height="${h}" poster="~/img/work/${poster}-1280.webp" aria-label="${esc(label)}"><source src="~/video/${src}.mp4" type="video/mp4"></video><figcaption>${caption}</figcaption></figure>`;
+  `<figure class="plate${h > w ? ' tall' : ''}"><video controls preload="none" playsinline width="${w}" height="${h}" poster="~/img/work/${poster}-1280.webp" aria-label="${esc(label)}"><source src="~/video/${src}.mp4" type="video/mp4"></video><figcaption>${caption}</figcaption></figure>`;
 
 /** Photograph with two widths, [small, large]. Dimensions are those of the large file. */
 export const person = (name, [small, large], w, h, alt, { eager = false, sizes, cls = '' } = {}) =>

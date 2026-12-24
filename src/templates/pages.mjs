@@ -43,6 +43,7 @@ export function caseStudy(p, c, { trials }) {
   return `<article class="wrap page case"><header class="intro"><p class="crumb"><a href="~/work/">Work</a></p><h1>${esc(p.title)}</h1><p>${c.lede}</p></header>
 <dl class="facts">${Object.entries({ Status: p.status, Date: p.date, ...c.facts }).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
 ${main}<div class="prose">${c.sections.map(([h, b]) => `<section><h2>${h}</h2>${b}</section>`).join('')}</div>
+${c.demo ? `<section class="demo"><h2>Demo</h2>${video(c.demo)}</section>` : ''}
 ${(c.figures || []).map((f) => figure(f)).join('')}
 <div class="prose"><section class="limits"><h2>Limits</h2><ul>${c.limits.map((l) => `<li>${l}</li>`).join('')}</ul></section>
 <section><h2>Sources</h2><ul class="sources">${Object.entries(c.links).map(([l, h]) => `<li>${ext(l, h)}</li>`).join('')}</ul></section></div>

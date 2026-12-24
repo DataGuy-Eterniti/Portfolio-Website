@@ -38,7 +38,7 @@ export function work() {
 export function caseStudy(p, c, { trials }) {
   const withPage = projects.filter((q) => q.page);
   const next = withPage[(withPage.indexOf(p) + 1) % withPage.length];
-  const main = c.chart ? `<div class="case-chart">${chartFigure(trials, 'Each point is one trial, 5 November 2026. Vertical lines show the size of each over-claim.')}${trialTable(trials)}</div>` : c.video ? video(c.video) : c.figure ? figure(c.figure, { eager: true }) : '';
+  const main = c.chart ? `<div class="case-chart">${chartFigure(trials, 'Each point is one trial, 5 November 2026. Vertical lines show the size of each over-claim.')}${trialTable(trials)}</div>` : c.video ? video(c.video) : c.photo ? `<figure class="plate">${photo(...c.photo.slice(0, 5), { eager: true, sizes: '(min-width: 900px) 896px, 94vw' })}<figcaption>${c.photo[5]}</figcaption></figure>` : c.figure ? figure(c.figure, { eager: true }) : '';
   return `<article class="wrap page case"><header class="intro"><p class="crumb"><a href="~/work/">Work</a></p><h1>${esc(p.title)}</h1><p>${c.lede}</p></header>
 <dl class="facts">${Object.entries({ Status: p.status, Date: p.date, ...c.facts }).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
 ${main}<div class="prose">${c.sections.map(([h, b]) => `<section><h2>${h}</h2>${b}</section>`).join('')}</div>

@@ -139,6 +139,9 @@ thead th{color:var(--soft);border-color:var(--soft)}
 .hint{margin:0 0 1.25rem}
 .when{color:var(--soft);font-size:.9375rem}
 .org{font-weight:600}
+.gallery{display:grid;gap:1.5rem;margin-top:2.25rem;align-items:start}
+.gallery img{width:100%;border-radius:4px}
+.gallery figcaption{color:var(--soft);font-size:.9375rem;line-height:1.45;margin-top:.6rem}
 .certs details{border-bottom:1px solid var(--line)}
 .certs summary{cursor:pointer;font-weight:700;font-size:1.125rem;padding-block:.85rem}
 .certs summary:hover{color:var(--mark)}
@@ -163,7 +166,7 @@ thead th{color:var(--soft);border-color:var(--soft)}
 .chart text{font-size:20px}.chart .call{font-size:21px}
 html{scroll-padding-top:7.5rem}
 }
-@media(min-width:40rem){.pairs,.questions,.brief,.facts{grid-template-columns:1fr 1fr}.questions,.brief{gap:2.25rem 4rem}
+@media(min-width:40rem){.gallery{grid-template-columns:repeat(3,1fr)}.gallery.two{grid-template-columns:3fr 5fr}.pairs,.questions,.brief,.facts{grid-template-columns:1fr 1fr}.questions,.brief{gap:2.25rem 4rem}
 .timeline li,.ledger li{display:grid;grid-template-columns:9.5rem 1fr;gap:1.25rem}.timeline .when{padding-top:.15rem}
 .bio{grid-template-columns:1fr auto;align-items:start}.portrait{width:16rem}}
 @media(min-width:56rem){

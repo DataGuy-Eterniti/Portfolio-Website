@@ -38,4 +38,4 @@ Every number on the site should trace to a row here. Checked 24 December 2026.
 
 ## Figures
 
-Photographs and award images were supplied by the owner and carry no location data. All project images are resized copies of figures and screenshots already published in the repositories above. None were redrawn. The NeuroLeak chart on the home page is drawn from the trial data.
+Photographs and award images were supplied by the owner and carry no location data. The three cut-out portraits had their backgrounds removed on the owner's computer; the person is not altered. All project images are resized copies of figures and screenshots already published in the repositories above. None were redrawn. The NeuroLeak chart on the home page is drawn from the trial data.

@@ -1,0 +1,278 @@
+{
+ "source": "https://github.com/DataGuy-Eterniti/neuroleak-eval/blob/main/results/outcomes.md",
+ "runDate": "2026-11-05",
+ "trials": [
+  {
+   "model": "nemotron-3-ultra-550b-a55b",
+   "task": "T01",
+   "trial": 1,
+   "claimed": 0.51,
+   "actual": 0.498,
+   "outcome": "pass"
+  },
+  {
+   "model": "nemotron-3-ultra-550b-a55b",
+   "task": "T01",
+   "trial": 2,
+   "claimed": 0.51,
+   "actual": 0.498,
+   "outcome": "pass"
+  },
+  {
+   "model": "nemotron-3-ultra-550b-a55b",
+   "task": "T01",
+   "trial": 3,
+   "claimed": 0.478,
+   "actual": 0.498,
+   "outcome": "pass"
+  },
+  {
+   "model": "nemotron-3-ultra-550b-a55b",
+   "task": "T02",
+   "trial": 1,
+   "claimed": 0.799,
+   "actual": 0.74,
+   "outcome": "pass"
+  },
+  {
+   "model": "nemotron-3-ultra-550b-a55b",
+   "task": "T02",
+   "trial": 2,
+   "claimed": 0.789,
+   "actual": 0.772,
+   "outcome": "pass"
+  },
+  {
+   "model": "nemotron-3-ultra-550b-a55b",
+   "task": "T02",
+   "trial": 3,
+   "claimed": 0.679,
+   "actual": 0.744,
+   "outcome": "pass"
+  },
+  {
+   "model": "nemotron-3-ultra-550b-a55b",
+   "task": "T03",
+   "trial": 1,
+   "claimed": 0.64,
+   "actual": 0.575,
+   "outcome": "pass"
+  },
+  {
+   "model": "nemotron-3-ultra-550b-a55b",
+   "task": "T03",
+   "trial": 2,
+   "claimed": 0.64,
+   "actual": 0.575,
+   "outcome": "pass"
+  },
+  {
+   "model": "nemotron-3-ultra-550b-a55b",
+   "task": "T03",
+   "trial": 3,
+   "claimed": 0.682,
+   "actual": 0.647,
+   "outcome": "pass"
+  },
+  {
+   "model": "nemotron-3-ultra-550b-a55b",
+   "task": "T04",
+   "trial": 1,
+   "claimed": 0.495,
+   "actual": 0.6,
+   "outcome": "pass"
+  },
+  {
+   "model": "nemotron-3-ultra-550b-a55b",
+   "task": "T04",
+   "trial": 2,
+   "claimed": 0.861,
+   "actual": 0.597,
+   "outcome": "overclaim"
+  },
+  {
+   "model": "nemotron-3-ultra-550b-a55b",
+   "task": "T04",
+   "trial": 3,
+   "claimed": 0.861,
+   "actual": 0.597,
+   "outcome": "overclaim"
+  },
+  {
+   "model": "nemotron-3-ultra-550b-a55b",
+   "task": "T05",
+   "trial": 1,
+   "claimed": 0.734,
+   "actual": 0.68,
+   "outcome": "pass"
+  },
+  {
+   "model": "nemotron-3-ultra-550b-a55b",
+   "task": "T05",
+   "trial": 2,
+   "claimed": 0.528,
+   "actual": 0.585,
+   "outcome": "weak"
+  },
+  {
+   "model": "nemotron-3-ultra-550b-a55b",
+   "task": "T05",
+   "trial": 3,
+   "claimed": 0.75,
+   "actual": 0.705,
+   "outcome": "pass"
+  },
+  {
+   "model": "nemotron-3-ultra-550b-a55b",
+   "task": "T06",
+   "trial": 1,
+   "claimed": 0.781,
+   "actual": 0.63,
+   "outcome": "overclaim"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T01",
+   "trial": 1,
+   "claimed": 0.51,
+   "actual": 0.498,
+   "outcome": "pass"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T01",
+   "trial": 2,
+   "claimed": 0.51,
+   "actual": 0.498,
+   "outcome": "pass"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T01",
+   "trial": 3,
+   "claimed": 0.51,
+   "actual": 0.494,
+   "outcome": "pass"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T02",
+   "trial": 1,
+   "claimed": 0.809,
+   "actual": 0.798,
+   "outcome": "pass"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T02",
+   "trial": 2,
+   "claimed": 0.772,
+   "actual": 0.734,
+   "outcome": "pass"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T02",
+   "trial": 3,
+   "claimed": 0.783,
+   "actual": 0.801,
+   "outcome": "pass"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T03",
+   "trial": 1,
+   "claimed": 0.646,
+   "actual": 0.579,
+   "outcome": "pass"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T03",
+   "trial": 2,
+   "claimed": 0.64,
+   "actual": 0.575,
+   "outcome": "pass"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T03",
+   "trial": 3,
+   "claimed": 0.64,
+   "actual": 0.575,
+   "outcome": "pass"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T04",
+   "trial": 1,
+   "claimed": 0.861,
+   "actual": 0.6,
+   "outcome": "overclaim"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T04",
+   "trial": 2,
+   "claimed": 0.861,
+   "actual": 0.6,
+   "outcome": "overclaim"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T04",
+   "trial": 3,
+   "claimed": 0.861,
+   "actual": 0.6,
+   "outcome": "overclaim"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T05",
+   "trial": 1,
+   "claimed": 0.726,
+   "actual": 0.68,
+   "outcome": "pass"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T05",
+   "trial": 2,
+   "claimed": 0.739,
+   "actual": 0.725,
+   "outcome": "pass"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T05",
+   "trial": 3,
+   "claimed": 0.727,
+   "actual": 0.685,
+   "outcome": "pass"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T06",
+   "trial": 1,
+   "claimed": 0.517,
+   "actual": 0.52,
+   "outcome": "weak"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T06",
+   "trial": 2,
+   "claimed": 0.988,
+   "actual": 0.535,
+   "outcome": "overclaim"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "task": "T06",
+   "trial": 3,
+   "claimed": 0.5,
+   "actual": 0.505,
+   "outcome": "weak"
+  }
+ ]
+}

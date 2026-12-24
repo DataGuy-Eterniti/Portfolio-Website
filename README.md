@@ -32,7 +32,7 @@ npm run test:browser   # layout, accessibility and behaviour in Edge or Chrome
 - **Add a project:** add an entry to `content/projects.mjs`. It appears in the work index and its filters.
 - **Add a case study:** create `content/case-studies/<slug>.mjs` and set `page: true` on the project. Limits and sources are required; the tests enforce both.
 - **Add a certificate:** save a WebP copy to `public/img/certificates/` and list it in `content/profile.mjs`. Keep originals in `CERTIFIED/`, which Git ignores because it also holds private letters.
-- **Add a video:** put a compressed MP4 in `public/video/` and set `video` on the case study. All video together must stay under 5 MB.
+- **Add a video:** put a compressed MP4 in `public/video/` and set `video` on the case study. Each video must stay under 5 MB and all of them under 22 MB. Visitors download a video only when they press play.
 - **Replace the CV:** overwrite `public/cv/Elijah-Adeniji-CV.pdf`. Check it for phone numbers and referee details first.
 - **Record the source** of any new figure or claim in `docs/CONTENT_SOURCES.md`.
 

@@ -36,6 +36,7 @@ npm run test:browser   # layout, accessibility and behaviour in Edge or Chrome
 - **Add a certificate:** save a WebP copy to `public/img/certificates/` and list it in `content/profile.mjs`. Keep originals in `CERTIFIED/`, which Git ignores because it also holds private letters.
 - **Add a video:** put a compressed MP4 in `public/video/` and set `video` on the case study. Each video must stay under 5 MB and all of them under 24 MB. Visitors download a video only when they press play.
 - **Replace the CV:** overwrite `public/cv/Elijah-Adeniji-CV.pdf`. Check it for phone numbers and referee details first.
+- **Change what Eterniti says:** edit `content/assistant.mjs`. The assistant also reads projects, case studies, research and the profile, so it updates with them. AI replies need a free Groq key saved in Netlify as `GROQ_API_KEY` (mark it secret, never commit it). Without the key it gives its built-in answers.
 - **Record the source** of any new figure or claim in `docs/CONTENT_SOURCES.md`.
 
 ## Release

@@ -78,6 +78,7 @@ export const experience = [
 
 export const honours = [
   ['2026', 'Overall Best Graduating Student', 'Department of Biochemistry and Faculty of Life Sciences, University of Ilorin'],
+  ['2026', 'Scholar of the Year, 2025/2026 session', 'Nigerian Society of Biochemistry Students, University of Ilorin chapter'],
   ['2022–25', 'University of Ilorin Scholarship Award', 'Overall best student, three consecutive sessions'],
   ['2024–26', 'Stanford AIMI Symposium scholarship', 'Virtual attendance scholarship, awarded three years running'],
   ['2026', 'First runner-up, Unilever × UNICEF FUCAP pitch challenge', 'Team pitch'],

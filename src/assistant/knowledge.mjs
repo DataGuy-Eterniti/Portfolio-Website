@@ -20,7 +20,7 @@ export function knowledge(studies = {}) {
   for (const p of projects) {
     const s = studies[p.slug];
     if (p.slug === 'facetrust') { list.find((e) => e.id === 'facetrust').detail = detail(s); continue; }
-    list.push({ id: `work-${p.slug}`, title: p.title, keys: `${p.slug} ${projectWords[p.slug] ?? ''} ${p.areas.map((a) => areas[a]).join(' ')}`, text: `${p.title}: ${p.summary} Status: ${p.status}, ${p.date}.`, url: p.page ? `/work/${p.slug}/` : '/work/', detail: detail(s) });
+    list.push({ id: `work-${p.slug}`, title: p.title, keys: `${p.slug} ${projectWords[p.slug] ?? ''} ${p.areas.map((a) => areas[a]).join(' ')}`, text: `${p.title}: ${/\b(I|my|me)\b/i.test(p.summary) ? `in Elijah’s words, “${p.summary}”` : p.summary} Status: ${p.status}, ${p.date}.`, url: p.page ? `/work/${p.slug}/` : '/work/', detail: detail(s) });
   }
   const add = (id, title, keys, rows, url) => list.push({ id, title, keys, text: rows.join(' '), url, context: true });
   add('all-experience', 'Every role', '', profile.experience.map((e) => `${e.title}, ${e.org} (${e.dates}): ${e.text}`), '/about/');

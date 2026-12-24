@@ -87,7 +87,7 @@ async function checkChat(tab) {
   // The assistant. Without a key the function answers null, so this checks the built-in replies.
   const said = (n) => tab.eval(`new Promise((ok) => { const t = Date.now(); (function look() { const m = document.querySelectorAll('.chat-msg.bot'); if (m.length > ${n} || Date.now() - t > 14000) ok(m[m.length - 1]?.textContent ?? ''); else setTimeout(look, 50); })(); })`);
   await tab.eval(`document.querySelector('[data-ask]').click()`);
-  expect((await said(0)).includes('AI version of Elijah'), 'chat: opens and says it is an AI');
+  expect((await said(0)).includes('Elijah’s AI assistant'), 'chat: opens and says it is an AI');
   expect((await tab.eval('document.activeElement.id')) === 'chat-q', 'chat: focus moves to the question box');
   await tab.eval(`document.querySelector('.chat-try button').click()`);
   expect((await said(1)).includes('computational biochemist'), 'chat: a suggested question is answered');

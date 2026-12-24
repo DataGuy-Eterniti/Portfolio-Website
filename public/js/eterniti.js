@@ -17,12 +17,12 @@ let opener, busy = false;
 const log = el('div', { className: 'chat-log', tabIndex: 0 });
 log.setAttribute('role', 'log');
 log.setAttribute('aria-label', 'Conversation with Eterniti');
-const input = el('input', { type: 'text', id: 'chat-q', maxLength: 400, autocomplete: 'off', placeholder: 'Ask about my work' });
+const input = el('input', { type: 'text', id: 'chat-q', maxLength: 400, autocomplete: 'off', placeholder: 'Ask about Elijah’s work' });
 const send = el('button', { type: 'submit', className: 'chat-send', textContent: 'Send' });
 const close = el('button', { type: 'button', className: 'chat-close', textContent: 'Close' });
 const form = el('form', { className: 'chat-form' }, el('label', { htmlFor: 'chat-q', className: 'sr', textContent: 'Your question' }), input, send);
 const box = el('section', { className: 'chat', hidden: true },
-  el('div', { className: 'chat-head' }, el('div', {}, el('h2', { id: 'chat-title', textContent: 'Eterniti' }), el('p', { textContent: 'AI version of Elijah' })), close),
+  el('div', { className: 'chat-head' }, el('div', {}, el('h2', { id: 'chat-title', textContent: 'Eterniti' }), el('p', { textContent: 'Elijah’s AI assistant' })), close),
   log, form, el('p', { className: 'chat-note', textContent: data.notice }));
 box.setAttribute('role', 'dialog');
 box.setAttribute('aria-labelledby', 'chat-title');

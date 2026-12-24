@@ -28,13 +28,14 @@ export function createSearch(entries) {
 }
 
 const PHRASES = [
-  [/^who (are|r|is) (you|u|elijah|adeniji|he)\b|about (yourself|you|elijah|him)\W*$|introduce|what (do|does) (you|u|he|elijah) do\W*$/, 'who'],
+  [/^who (are|r) (you|u)\b|about (yourself|you)\W*$|introduce yourself|what do (you|u) do\W*$/, 'eterniti'],
+  [/^who('s|’s| is) (elijah|adeniji|he|she|this)\b|about (elijah|adeniji|him|her|them)( adeniji)?\W*$|what does (he|she|elijah) do\W*$/, 'who'],
   [/are (you|u) (a |an )?(real|human|ai|bot|robot|person|chatbot)|what is eterniti|who is eterniti|(is|are) (this|you) (really )?elijah/, 'eterniti'],
-  [/(work|collaborate|partner) with (you|u|him|elijah)|hire (you|u|him|elijah)|are (you|u) (available|open)/, 'hire'],
+  [/(work|collaborate|partner) with (you|u|him|her|elijah)|hire (you|u|him|her|elijah)|(are|is) (you|u|he|she|elijah) (available|open)/, 'hire'],
   [/(work|working|employed) (for|at|with) (nvidia|amd)|(nvidia|amd) (employee|staff|partner)/, 'employer'],
   [/diagnos|(am|is) (i|he|she|my \w+) (sick|ill)|treat (me|my)/, 'medical'],
-  [/how old|your age|when were you born/, 'private'],
-  [/where (are|do) (you|u)|where is (he|elijah)/, 'location'],
+  [/how old|(your|his|her|elijah['’]s) age|when (were|was) \w+ born/, 'private'],
+  [/where (are|do) (you|u)|where (is|does) (he|she|elijah)/, 'location'],
   [/^(thanks|thank you|thx)\b/, 'thanks'],
   [/best (known|at|work)|proud|famous/, 'known'],
 ];

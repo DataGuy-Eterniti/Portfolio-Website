@@ -1,19 +1,29 @@
 const root = document.documentElement;
 
-// Theme toggle. The site is dark until the visitor chooses light.
-const toggle = document.querySelector('[data-theme-toggle]');
+// Theme switch in the footer. Dark until the visitor chooses something else.
+const themes = document.querySelector('.themes');
+const lightSystem = matchMedia('(prefers-color-scheme: light)');
+let choice = 'dark';
+try { choice = localStorage.getItem('eterniti-theme') ?? 'dark'; } catch {}
 const paint = () => {
-  const dark = root.dataset.theme === 'dark';
-  toggle.setAttribute('aria-pressed', String(dark));
-  document.querySelector('meta[name=theme-color]').content = dark ? '#000000' : '#ffffff';
+  root.dataset.theme = choice === 'light' || (choice === 'system' && lightSystem.matches) ? 'light' : 'dark';
+  themes.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === choice)));
 };
-toggle.hidden = false;
+themes.hidden = false;
 paint();
-toggle.addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem('eterniti-theme', root.dataset.theme); } catch {}
+themes.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  choice = b.dataset.themeSet;
+  try { localStorage.setItem('eterniti-theme', choice); } catch {}
   paint();
 });
+lightSystem.addEventListener('change', paint);
+
+// The footer helix turns once, for under five seconds, each time it comes into view.
+const helix = document.querySelector('[data-helix]');
+new IntersectionObserver(([e]) => helix.classList.toggle('run', e.isIntersecting), { threshold: 0.4 }).observe(helix);
+
 // Project filter. The chosen area lives in the URL so it can be shared.
 const filters = document.querySelector('[data-filters]');
 if (filters) {

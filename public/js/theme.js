@@ -3,5 +3,5 @@
   document.documentElement.classList.add('js');
   var saved = null;
   try { saved = localStorage.getItem('eterniti-theme'); } catch (e) {}
-  document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = saved === 'light' || (saved === 'system' && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
 })();

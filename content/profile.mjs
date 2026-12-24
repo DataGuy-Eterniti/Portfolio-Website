@@ -91,7 +91,7 @@ export const honours = [
 
 // [image, width, height, alt, caption]
 export const recognition = [
-  ['scholar-of-the-year', 900, 900, 'Glass award plaque naming Adeniji Elijah Adetomiwa as Scholar of the Year, 2025/2026 session', 'Scholar of the Year, NSBS Unilorin. Presentation image of the plaque.'],
+  ['scholar-of-the-year', 900, 900, 'Glass award plaque naming Adeniji Elijah Adetomiwa as Scholar of the Year, 2025/2026 session', 'Scholar of the Year, NSBS Unilorin. Image of the plaque restyled with AI.'],
   ['cardtonic-scholars', 900, 1125, 'Upskill with Cardtonic poster listing nine scholars in AI-Powered Full-Stack Engineering, including Elijah Adeniji', 'Upskill with Cardtonic 4.0, scholars’ announcement.'],
   ['kwara-ai-summit', 900, 1125, 'Kwara AI Summit 2.0 poster showing Elijah Adeniji as a hackathon participant, 18 to 19 December 2026', 'Kwara AI Summit 2.0, hackathon participant, December 2026.'],
 ];

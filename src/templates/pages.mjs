@@ -64,7 +64,7 @@ export function about() {
 <img class="portrait" src="~/img/portrait-640.webp" srcset="~/img/portrait-320.webp 320w, ~/img/portrait-640.webp 518w" sizes="(min-width: 760px) 300px, 60vw" width="518" height="622" alt="Elijah Adeniji in a grey suit and blue tie"></header>
 <section class="part" aria-labelledby="a1"><h2 id="a1">Education</h2>${timeline(p.education)}</section>
 <section class="part" aria-labelledby="a2"><h2 id="a2">Experience</h2>${timeline(p.experience)}</section>
-<section class="part" aria-labelledby="a3"><h2 id="a3">Honours and awards</h2><ol class="ledger">${p.honours.map(([d, t, n]) => `<li><span class="when">${d}</span><div><h3>${t}</h3><p>${n}</p></div></li>`).join('')}</ol></section>
+<section class="part" aria-labelledby="a3"><h2 id="a3">Honours and awards</h2><ol class="ledger">${p.honours.map(([d, t, n, f]) => `<li><span class="when">${d}</span><div><h3>${t}</h3><p>${n}${f ? `. <a href="~/img/certificates/${f}.webp">Certificate<span class="sr"> for ${t}</span></a>` : ''}</p></div></li>`).join('')}</ol></section>
 <section class="part" aria-labelledby="a4"><h2 id="a4">Leadership</h2><ol class="ledger">${p.leadership.map(([d, t]) => `<li><span class="when">${d}</span><p>${t}</p></li>`).join('')}</ol></section>
 <section class="part" aria-labelledby="a5"><h2 id="a5">Toolkit</h2><dl class="brief">${p.toolkit.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
 <section class="part" aria-labelledby="a6"><h2 id="a6">Courses and certificates</h2><ul class="ledger">${p.certificates.map(([f, t, o, d]) => `<li><span class="when">${d ?? 'Undated'}</span><p><a href="~/img/certificates/${f}.webp">${t}</a><br>${o}</p></li>`).join('')}</ul></section></div>`;

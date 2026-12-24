@@ -84,8 +84,9 @@ export const honours = [
   ['2025', 'Sons of God Foundation A500 Scholarship', 'Partial scholarship covering tuition'],
   ['2024–26', 'Stanford AIMI Symposium scholarship', 'Virtual attendance scholarship, awarded three years running'],
   ['2026', 'First runner-up, Unilever × UNICEF FUCAP pitch challenge', 'Team pitch'],
-  ['2026', 'Undergraduate finalist, USAII Global AI Hackathon', 'Team Clarity, as team lead'],
+  ['2026', 'Undergraduate finalist, USAII Global AI Hackathon', 'Team Clarity, as team lead', 'usaii-finalist'],
   ['2024–25', 'WIPO Project 1% for Africa', 'DL-101 and DL-203 distance-learning awards'],
+  ['2023', 'Second runner-up, NSBS Week debate', 'Department of Biochemistry, University of Ilorin', 'nsbs-debate'],
 ];
 
 export const leadership = [

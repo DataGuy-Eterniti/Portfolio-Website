@@ -133,6 +133,8 @@ async function checkBehaviour(tab) {
     await tab.size(w, h); await sleep(80);
     const hits = await tab.eval(`(() => { const box = (s) => document.querySelector('.hero ' + s).getBoundingClientRect(); const parts = ['.giant', '.hero-left', '.hero-right', '.hero-bar'].map((s) => [s, box(s)]); parts.push(['h1', box('h1')]); const out = []; parts.forEach(([a, p], i) => parts.slice(i + 1).forEach(([b, q]) => { if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) out.push(a + ' over ' + b); })); return out.join(', '); })()`);
     expect(!hits, `hero at ${w}x${h}: ${hits}`);
+    const gap = await tab.eval(`document.querySelector('.giant').getBoundingClientRect().top - document.querySelector('.top').getBoundingClientRect().bottom`);
+    expect(gap >= 30, `hero at ${w}x${h}: title is ${gap}px below the header`);
   }
   await tab.size(1280);
   // Home page motion.

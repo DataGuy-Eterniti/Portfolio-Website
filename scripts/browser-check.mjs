@@ -126,7 +126,7 @@ async function checkBehaviour(tab) {
   await sleep(100);
   expect((await tab.eval('document.activeElement.id')) === 'main', 'keyboard: skip link moves focus to main');
 
-  const at = await tab.eval(`(() => { scrollTo(0, 0); const r = document.querySelector('.chart .overclaim').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+  const at = await tab.eval(`(() => { const p = document.querySelector('.chart .overclaim'); p.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = p.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
   await tab.cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: at[0], y: at[1] });
   await sleep(100);
   expect(/Claimed 0\.\d\d, achieved/.test(await tab.eval(`document.querySelector('.tip:not([hidden])')?.textContent ?? ''`)), 'chart: readout appears on hover');

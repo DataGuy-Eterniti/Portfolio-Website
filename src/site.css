@@ -39,6 +39,8 @@ img{max-width:100%;height:auto;display:block}
 .btn.quiet{background:none;color:var(--ink)}
 .btn.quiet:hover{color:var(--mark)}
 
+.hero-photo img{width:100%;max-width:26rem;border-radius:4px}
+.lead+.lead{margin-top:4rem}
 .hero-fig figcaption,.plate figcaption{color:var(--soft);font-size:.9375rem;line-height:1.5;margin-top:.9rem;max-width:44rem}
 .chart{position:relative}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
@@ -170,7 +172,7 @@ html{scroll-padding-top:7.5rem}
 .timeline li,.ledger li{display:grid;grid-template-columns:9.5rem 1fr;gap:1.25rem}.timeline .when{padding-top:.15rem}
 .bio{grid-template-columns:1fr auto;align-items:start}.portrait{width:16rem}}
 @media(min-width:56rem){
-.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:4rem;padding-block:3.5rem 5rem}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,25rem);align-items:center;gap:4rem;padding-block:3.5rem 5rem}
 .lead{grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center}
 .row{grid-template-columns:1fr 19rem;gap:3rem}
 .part{grid-template-columns:14rem 1fr;gap:3rem}

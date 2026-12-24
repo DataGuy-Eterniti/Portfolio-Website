@@ -67,7 +67,7 @@ export function about() {
 <section class="part" aria-labelledby="a3"><h2 id="a3">Honours and awards</h2><ol class="ledger">${p.honours.map(([d, t, n, f]) => `<li><span class="when">${d}</span><div><h3>${t}</h3><p>${n}${f ? `. <a href="~/img/certificates/${f}.webp">Certificate<span class="sr"> for ${t}</span></a>` : ''}</p></div></li>`).join('')}</ol></section>
 <section class="part" aria-labelledby="a4"><h2 id="a4">Leadership</h2><ol class="ledger">${p.leadership.map(([d, t]) => `<li><span class="when">${d}</span><p>${t}</p></li>`).join('')}</ol></section>
 <section class="part" aria-labelledby="a5"><h2 id="a5">Toolkit</h2><dl class="brief">${p.toolkit.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
-<section class="part" aria-labelledby="a6"><h2 id="a6">Courses and certificates</h2><ul class="ledger">${p.certificates.map(([f, t, o, d]) => `<li><span class="when">${d ?? 'Undated'}</span><p><a href="~/img/certificates/${f}.webp">${t}</a><br>${o}</p></li>`).join('')}</ul></section></div>`;
+<section class="part" aria-labelledby="a6"><h2 id="a6">Courses and certificates</h2><div class="certs">${p.certificates.map(([g, list]) => `<details${g === 'AI and agents' ? ' open' : ''}><summary>${g} <span>${list.length}</span></summary><ul class="ledger">${list.map(([f, t, o, d]) => `<li><span class="when">${d ?? 'Undated'}</span><p><a href="~/img/certificates/${f}.webp">${t}</a><br>${o}</p></li>`).join('')}</ul></details>`).join('')}</div></section></div>`;
 }
 
 export const notFound = () => `<div class="wrap page"><header class="intro"><h1>Page not found</h1><p>That address does not exist here. Try the <a href="~/work/">work index</a> or go back to the <a href="~/">home page</a>.</p></header></div>`;

@@ -139,6 +139,11 @@ thead th{color:var(--soft);border-color:var(--soft)}
 .hint{margin:0 0 1.25rem}
 .when{color:var(--soft);font-size:.9375rem}
 .org{font-weight:600}
+.certs details{border-bottom:1px solid var(--line)}
+.certs summary{cursor:pointer;font-weight:700;font-size:1.125rem;padding-block:.85rem}
+.certs summary:hover{color:var(--mark)}
+.certs summary span{color:var(--soft);font-weight:400;margin-left:.25rem}
+.certs .ledger{padding-block:.5rem 1.75rem}
 .portrait{width:min(18.75rem,65vw);border-radius:4px}
 .bio{display:grid;gap:2rem;max-width:none}
 .bio>div{max-width:42rem}

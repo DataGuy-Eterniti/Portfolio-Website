@@ -104,16 +104,25 @@ export const toolkit = [
   ['Data and delivery', 'SQL, Supabase, Power BI, Tableau, FastAPI, Docker, Git, Render, Vercel, technical writing'],
 ];
 
+// [group, [[image, title, issuer, date], ...]]
 export const certificates = [
-  ['wipo-dl101', 'General Course on Intellectual Property (DL-101)', 'WIPO Academy', 'Nov 2024'],
-  ['techmindset', 'Artificial Intelligence for Africa, six-month course', 'University of Ilorin and Tech Mindset Africa', 'Sep 2025'],
-  ['dsn', 'Microsoft-supported AI Developers Program, participation', 'Digital Skills Nigeria and DSN', 'Nov 2025'],
-  ['loubby', 'No-Code/Low-Code AI Automation Bootcamp', 'Loubby AI with Divverse Labs', 'Oct 2025'],
-  ['incubator-hub', 'Data Analysis training', 'Digital SkillUp Africa and The Incubator Hub', 'Nov 2025'],
-  ['power-bi', 'Power BI Bootcamp', 'Power BI Project Club', 'Sep 2025'],
-  ['datacamp', 'Understanding Data Science', 'DataCamp', 'Nov 2025'],
-  ['deloitte', 'Data Analytics Job Simulation', 'Deloitte via Forage', 'Jun 2025'],
-  ['schull', 'ST@40 Digital Skills, Data Analysis, participation', 'Schull Technologies', null],
-  ['alx-foundations', 'Professional Foundations', 'ALX', 'Oct 2024'],
-  ['alx-ai', 'AI Career Essentials, eight-week programme', 'ALX', 'Jul 2024'],
+  ['AI and agents', [
+    ['techmindset', 'Artificial Intelligence for Africa, six-month course', 'University of Ilorin and Tech Mindset Africa', 'Sep 2025'],
+    ['dsn', 'Microsoft-supported AI Developers Program, participation', 'Digital Skills Nigeria and DSN', 'Nov 2025'],
+    ['loubby', 'No-Code/Low-Code AI Automation Bootcamp', 'Loubby AI with Divverse Labs', 'Oct 2025'],
+    ['alx-ai', 'AI Career Essentials, eight-week programme', 'ALX', 'Jul 2024'],
+  ]],
+  ['Data', [
+    ['incubator-hub', 'Data Analysis training', 'Digital SkillUp Africa and The Incubator Hub', 'Nov 2025'],
+    ['power-bi', 'Power BI Bootcamp', 'Power BI Project Club', 'Sep 2025'],
+    ['deloitte', 'Data Analytics Job Simulation', 'Deloitte via Forage', 'Jun 2025'],
+    ['datacamp', 'Understanding Data Science', 'DataCamp', 'Nov 2025'],
+    ['schull', 'ST@40 Digital Skills, Data Analysis, participation', 'Schull Technologies', null],
+  ]],
+  ['Science and intellectual property', [
+    ['wipo-dl101', 'General Course on Intellectual Property (DL-101)', 'WIPO Academy', 'Nov 2024'],
+  ]],
+  ['Professional development', [
+    ['alx-foundations', 'Professional Foundations', 'ALX', 'Oct 2024'],
+  ]],
 ];

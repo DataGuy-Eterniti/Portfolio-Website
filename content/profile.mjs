@@ -68,7 +68,7 @@ export const experience = [
     text: 'Built Tableau and Power BI dashboards and the data preparation behind them.',
   },
   {
-    dates: '2025',
+    dates: 'Mar – Aug 2025',
     title: 'Medical Laboratory Industrial Trainee',
     org: 'Bamise Hospital, Ilorin',
     text: 'Supervised routine diagnostics: blood glucose, hepatitis screening, blood grouping, urinalysis, microscopy and malaria testing.',

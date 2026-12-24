@@ -1,7 +1,7 @@
 export default {
   lede: 'A driving game that runs in a laptop browser and uses your phone as the steering wheel. There is nothing to install and no account to create.',
   facts: { Role: 'Sole developer', Context: 'Base44 × Nitro by Overwolf Web Game Contest', Play: 'Three missions in four cities, including Lagos', Tools: 'React, TypeScript, Canvas, WebRTC, PeerJS', 'AI assistance': 'AI-assisted development, stated in the repository' },
-  video: ['last-signal', 'last-signal-gameplay', 1280, 720, 'Last Signal trailer, 59 seconds', 'The trailer, 59 seconds. Scenes are labelled on screen as game footage, illustration or concept art.'],
+  video: ['last-signal', 'last-signal-poster', 1280, 720, 'Last Signal trailer, 59 seconds', 'The trailer, 59 seconds. Scenes are labelled on screen as game footage, illustration or concept art.'],
   sections: [
     ['How the two screens connect', `<p>The laptop shows a QR code. Scanning it opens the controller on the phone, and the two browsers then talk directly over a WebRTC data channel. If the networks block a direct route, a relay carries the inputs. The game is drawn on the laptop, so no video is streamed.</p>`],
     ['What you do', `<ul><li><strong>Courier Escape:</strong> deliver a package without wrecking it.</li><li><strong>Crime City Pursuit:</strong> reach extraction as police pressure rises.</li><li><strong>Rescue Run:</strong> collect survivors and bring them to a safe zone.</li></ul><p>Keyboard controls work too, so a phone is optional.</p>`],

@@ -9,6 +9,7 @@ export default {
     <tr><th scope="row">14, 3.0</th><td>2/6</td><td>5/5</td></tr><tr><th scope="row">14, 6.0</th><td>2/6</td><td>4/5</td></tr><tr class="mark"><th scope="row">13–15, 2.0</th><td>3/6</td><td>5/5</td></tr><tr><th scope="row">13–15, 3.5</th><td>5/6</td><td>3/5</td></tr></tbody></table></div>
     <p>Moderate steering across three layers blocked both persona jailbreaks and kept every benign answer. Pushing harder blocked more and started to break the model. Steering all 36 layers caused over-refusal and repetition loops.</p>`],
   ],
+  demo: ['tiny-aya', 'tiny-aya-demo', 1280, 720, 'Tiny Aya safety steering demo, 80 seconds', 'The playground, steering results and public audit logs, with captions on screen.'],
   limits: ['The steering sweep uses six hard and five benign probes. It shows a trade-off, not a rate.', 'Eight AuditKIT prompt-injection checks still failed after tuning.', 'An early regex scorer misread a Hindi refusal and a first-aid answer. Those were corrected by reading the outputs.', 'The article is a technical write-up and has not been peer reviewed.'],
   links: { Article: 'https://huggingface.co/blog/Eterniti/tiny-aya-safety-alignment-steering', Playground: 'https://huggingface.co/spaces/Eterniti/tiny-aya-safety-playground', 'Model, data and logs': 'https://huggingface.co/collections/Eterniti/tiny-aya-safety-alignment-and-steering-6af57502e34895830a3fb0f4', Repository: 'https://github.com/DataGuy-Eterniti/lexsi-cohere-safety-alignment' },
 };

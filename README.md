@@ -1,5 +1,7 @@
 # Elijah Adeniji: personal site
 
+Live at [elijahdataguy.netlify.app](https://elijahdataguy.netlify.app/).
+
 Source for the personal research and engineering site of **Adeniji Elijah Adetomiwa** (Eterniti), AI engineer and computational biochemist.
 
 It is a static site produced by a small Node script. There is no framework, no runtime dependency, no tracking and no third-party request.

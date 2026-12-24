@@ -1,0 +1,49 @@
+# Elijah Adeniji: personal site
+
+Source for the personal research and engineering site of **Adeniji Elijah Adetomiwa** (Eterniti), AI engineer and computational biochemist.
+
+It is a static site produced by a small Node script. There is no framework, no runtime dependency, no tracking and no third-party request.
+
+## Run it
+
+Requires Node 22 or newer.
+
+```powershell
+npm start              # build, then preview at http://localhost:4173
+npm test               # build and run the static checks
+npm install            # once, to fetch axe-core for the browser checks
+npm run test:browser   # layout, accessibility and behaviour in Edge or Chrome
+```
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `content/` | All text and data: profile, research, projects, case studies |
+| `src/` | Page templates and the stylesheet |
+| `public/` | Files copied as they are: images, font, CV, scripts |
+| `scripts/` | Build, preview server and browser checks |
+| `tests/` | Links, metadata, data consistency, privacy and size checks |
+| `docs/CONTENT_SOURCES.md` | Where each published claim comes from |
+| `archive/` | The first version of this site and original certificates. Not published. |
+
+## Update content
+
+- **Add a project:** add an entry to `content/projects.mjs`. It appears in the work index and its filters.
+- **Add a case study:** create `content/case-studies/<slug>.mjs` and set `page: true` on the project. Limits and sources are required; the tests enforce both.
+- **Replace the CV:** overwrite `public/cv/Elijah-Adeniji-CV.pdf`. Check it for phone numbers and referee details first.
+- **Record the source** of any new figure or claim in `docs/CONTENT_SOURCES.md`.
+
+## Release
+
+`dist/` is the complete site and can be served by any static host. Set the final address when building, so canonical links, the sitemap and social previews are included:
+
+```powershell
+$env:SITE_URL = "https://your-domain.example/"; npm run build
+```
+
+## Credits
+
+Designed, directed and owned by Adeniji Elijah Adetomiwa. AI assistance: Claude Code was used as a development tool.
+
+Typeface: Schibsted Grotesk, SIL Open Font License (`public/fonts/OFL.txt`).

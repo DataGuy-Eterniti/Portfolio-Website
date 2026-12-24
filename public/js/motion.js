@@ -40,6 +40,66 @@ function pick(section, items, changed) {
   });
 }
 
+// Opening screen: drifting atoms, bonds and ring molecules behind the title,
+// and a slight shift in depth as the pointer moves.
+{
+  const section = document.querySelector('[data-hero]');
+  const canvas = section.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const layers = [['.disc', 10], ['.giant', -9], ['.figure', 7]].map(([s, k]) => [section.querySelector(s), k]);
+  let w = 0, h = 0, atoms = [], rings = [], aim = [0, 0], now = [0, 0], pointer = null;
+  const random = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+  const fit = () => {
+    const ratio = Math.min(2, devicePixelRatio);
+    w = section.clientWidth; h = section.clientHeight;
+    canvas.width = w * ratio; canvas.height = h * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    atoms = Array.from({ length: Math.round(Math.min(70, (w * h) / 15000)) }, () => ({ x: random() * w, y: random() * h, vx: (random() - 0.5) * 26, vy: (random() - 0.5) * 26, r: 1.5 + random() * 2.5 }));
+    rings = Array.from({ length: w < 700 ? 4 : 8 }, (_, i) => ({ x: random() * w, y: random() * h, vx: (random() - 0.5) * 14, vy: -5 - random() * 9, r: 16 + random() * 30, a: i, spin: (random() - 0.5) * 0.5 }));
+  };
+  const draw = (dt) => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineWidth = 1;
+    for (const p of atoms) { p.x = mod(p.x + p.vx * dt, w); p.y = mod(p.y + p.vy * dt, h); }
+    atoms.forEach((p, i) => {
+      for (let j = i + 1; j < atoms.length; j++) {
+        const q = atoms[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < 130) { ctx.strokeStyle = `rgba(183,238,87,${(0.42 * (1 - d / 130)).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+      }
+      if (pointer) {
+        const d = Math.hypot(p.x - pointer[0], p.y - pointer[1]);
+        if (d < 190) { ctx.strokeStyle = `rgba(255,255,255,${(0.6 * (1 - d / 190)).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(...pointer); ctx.stroke(); }
+      }
+      ctx.fillStyle = 'rgba(200,245,120,.75)';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill();
+    });
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(183,238,87,.32)';
+    for (const g of rings) {
+      g.x = mod(g.x + g.vx * dt + 60, w + 120) - 60; g.y = mod(g.y + g.vy * dt + 60, h + 120) - 60; g.a += g.spin * dt;
+      for (const k of [1, 0.72]) {
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) ctx.lineTo(g.x + Math.cos(g.a + (i * Math.PI) / 3) * g.r * k, g.y + Math.sin(g.a + (i * Math.PI) / 3) * g.r * k);
+        ctx.closePath(); ctx.stroke();
+      }
+    }
+    now = now.map((v, i) => v + (aim[i] - v) * Math.min(1, dt * 5));
+    for (const [el, k] of layers) el.style.translate = `${(now[0] * k).toFixed(1)}px ${(now[1] * k * 0.6).toFixed(1)}px`;
+  };
+  fit(); draw(0);
+  addEventListener('resize', () => { fit(); draw(0); });
+  if (!calm) {
+    loop(section, draw);
+    section.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const b = section.getBoundingClientRect();
+      pointer = [e.clientX - b.left, e.clientY - b.top];
+      aim = [(pointer[0] / b.width - 0.5) * 2, (pointer[1] / b.height - 0.5) * 2];
+    });
+    section.addEventListener('pointerleave', () => { pointer = null; aim = [0, 0]; });
+  }
+}
+
 // Tools: words fly from the distance towards the viewer.
 {
   const section = document.querySelector('[data-field]');

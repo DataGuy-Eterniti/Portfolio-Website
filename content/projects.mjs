@@ -56,7 +56,7 @@ export const projects = [
   { slug: 'casmi', title: 'CASMI 2026', date: 'Sep – Dec 2026', areas: ['bio'], status: 'Competition research, private repository',
     summary: 'Molecular identification from mass spectra: candidate retrieval, precursor filtering, cosine similarity and deduplication. No code or placement is published.',
     links: {} },
-  { slug: 'kollykode', title: 'KollyKode', date: 'Oct 2026', areas: ['agents', 'applied'], status: 'Solo hackathon build',
+  { slug: 'kollykode', title: 'KollyKode', date: 'Oct 2026', areas: ['agents', 'applied'], status: 'Solo hackathon build', page: true,
     summary: 'An agent that writes, runs and fixes its own analysis code in a network-locked sandbox to turn a messy receivables ledger into a recovery plan.',
     links: { Code: gh + 'kollykode' } },
   { slug: 'necrolab', title: 'NecroLab AI', date: 'Dec 2026', areas: ['bio', 'applied'], status: 'Open source',

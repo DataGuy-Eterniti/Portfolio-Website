@@ -124,6 +124,12 @@ export const certificates = [
     ['power-bi', 'Power BI Bootcamp', 'Power BI Project Club', 'Sep 2025'],
     ['deloitte', 'Data Analytics Job Simulation', 'Deloitte via Forage', 'Jun 2025'],
     ['datacamp', 'Understanding Data Science', 'DataCamp', 'Nov 2025'],
+    ['datacamp-questions', 'Forming Analytical Questions', 'DataCamp', 'Dec 2025'],
+    ['datacamp-culture', 'Introduction to Data Culture', 'DataCamp', 'Nov 2025'],
+    ['datacamp-statistics', 'Introduction to Statistics', 'DataCamp', 'Nov 2025'],
+    ['datacamp-literacy', 'Introduction to Data Literacy', 'DataCamp', 'Nov 2025'],
+    ['datacamp-insights', 'Communicating Data Insights', 'DataCamp', 'Nov 2025'],
+    ['datacamp-data', 'Introduction to Data', 'DataCamp', 'Nov 2025'],
     ['schull', 'ST@40 Digital Skills, Data Analysis, participation', 'Schull Technologies', null],
   ]],
   ['Science and intellectual property', [

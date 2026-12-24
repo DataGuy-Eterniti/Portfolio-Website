@@ -2,7 +2,7 @@
 // Checks every page for overflow, console errors and axe violations in both
 // themes, then exercises the filter, theme toggle, chart and keyboard path.
 // SHOTS=<dir> also saves screenshots. Pass paths to check only those pages
-// (the interaction checks run when / is among them),
+// (the interaction checks run when / is among them, the chat checks with /about/),
 // e.g. node scripts/browser-check.mjs / /work/
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -81,6 +81,30 @@ async function openTab() {
 
 const only = process.argv.slice(2);
 const paths = ['/', '/work/', '/research/', '/about/', '/404.html', ...projects.filter((p) => p.page).map((p) => `/work/${p.slug}/`)].filter((p) => !only.length || only.includes(p));
+
+async function checkChat(tab) {
+  await tab.size(1280); await tab.goto('/about/');
+  // The assistant. Without a key the function answers null, so this checks the built-in replies.
+  const said = (n) => tab.eval(`new Promise((ok) => { const t = Date.now(); (function look() { const m = document.querySelectorAll('.chat-msg.bot'); if (m.length > ${n} || Date.now() - t > 14000) ok(m[m.length - 1]?.textContent ?? ''); else setTimeout(look, 50); })(); })`);
+  await tab.eval(`document.querySelector('[data-ask]').click()`);
+  expect((await said(0)).includes('AI version of Elijah'), 'chat: opens and says it is an AI');
+  expect((await tab.eval('document.activeElement.id')) === 'chat-q', 'chat: focus moves to the question box');
+  await tab.eval(`document.querySelector('.chat-try button').click()`);
+  expect((await said(1)).includes('computational biochemist'), 'chat: a suggested question is answered');
+  await tab.eval(`document.querySelector('#chat-q').value = 'What is the weather in <b>Paris</b>?'; document.querySelector('.chat-form').requestSubmit()`);
+  expect((await said(2)).includes('won’t guess'), 'chat: says so when it does not know');
+  expect(await tab.eval(`!document.querySelector('.chat-msg b') && !!document.querySelector('.chat a[href^="https://wa.me/"]')`), 'chat: shows text as text and offers WhatsApp');
+  for (const scheme of ['light', 'dark']) for (const w of [320, 1280]) {
+    await tab.size(w, 700); await tab.eval(`document.documentElement.dataset.theme = '${scheme}'`); await sleep(60);
+    expect(await tab.eval(`(() => { const b = document.querySelector('.chat').getBoundingClientRect(); return b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight && ['.chat-close', '.chat-send', '.chat-msg.me', '.chat-note'].every((s) => document.querySelector(s).getBoundingClientRect().right <= b.right); })()`), `chat: fits at ${w}px`);
+    await tab.eval(axe + ';1');
+    const bad = await tab.eval(`axe.run('.chat', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }).then((r) => r.violations.map((v) => v.id + ': ' + v.nodes[0].target).join('; '))`);
+    expect(!bad, `chat axe at ${w}px (${scheme}): ${bad}`);
+    await tab.shot(`chat-${w}-${scheme}`);
+  }
+  await tab.key('Escape', 'Escape', 27);
+  expect(await tab.eval(`document.querySelector('.chat').hidden && document.activeElement.matches('[data-ask]')`), 'chat: Escape closes it and returns focus');
+}
 
 async function checkPage(tab, path) {
   const name = path === '/' ? 'home' : path.replace(/^\/|\/$|\.html/g, '').replaceAll('/', '-');
@@ -197,7 +221,7 @@ const started = performance.now();
 try {
   const queue = [...paths];
   const worker = async () => { const tab = await openTab(); for (let p; (p = queue.shift()); ) await checkPage(tab, p).catch((e) => problems.push(`${p}: ${e.message}`)); };
-  await Promise.all([...Array.from({ length: 4 }, worker), ...(paths.includes('/') ? [openTab().then(checkBehaviour).catch((e) => problems.push(`behaviour: ${e.message}`))] : [])]);
+  await Promise.all([...Array.from({ length: 4 }, worker), ...(paths.includes('/') ? [openTab().then(checkBehaviour).catch((e) => problems.push(`behaviour: ${e.message}`))] : []), ...(paths.includes('/about/') ? [openTab().then(checkChat).catch((e) => problems.push(`chat: ${e.message}`))] : [])]);
 } finally {
   await send('Browser.close').catch(() => {});
   await Promise.race([new Promise((ok) => browser.once('exit', ok)), sleep(3000)]);

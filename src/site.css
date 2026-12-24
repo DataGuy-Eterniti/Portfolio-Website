@@ -66,6 +66,7 @@ img{max-width:100%;height:auto;display:block}
 .lead p,.pairs p{margin-top:.6rem;max-width:36rem}
 .meta,.pairs .meta{color:var(--soft);font-size:.9375rem}
 .plate img{width:100%;background:#fff;border:1px solid var(--line);border-radius:4px}
+.plate video{display:block;width:100%;height:auto;background:#0d0b08;border-radius:4px}
 .pairs{display:grid;gap:2.25rem 4rem;margin-top:3.25rem}
 .pairs h3{font-size:1.3rem}
 .questions,.brief{display:grid;gap:1.75rem}

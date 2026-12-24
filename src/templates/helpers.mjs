@@ -12,3 +12,11 @@ export const picture = (name, w, h, alt, { eager = false, sizes = '(min-width: 9
 
 export const figure = ([name, w, h, alt, caption], opts) =>
   `<figure class="plate">${picture(name, w, h, alt, opts)}<figcaption>${caption}</figcaption></figure>`;
+
+/** Self-hosted video. Nothing downloads until the visitor presses play. */
+export const video = ([src, poster, w, h, label, caption]) =>
+  `<figure class="plate"><video controls preload="none" playsinline width="${w}" height="${h}" poster="~/img/work/${poster}-1280.webp" aria-label="${esc(label)}"><source src="~/video/${src}.mp4" type="video/mp4"></video><figcaption>${caption}</figcaption></figure>`;
+
+/** Photograph with two widths, [small, large]. Dimensions are those of the large file. */
+export const person = (name, [small, large], w, h, alt, { eager = false, sizes, cls = '' } = {}) =>
+  `<img${cls ? ` class="${cls}"` : ''} src="~/img/${name}-${large}.webp" srcset="~/img/${name}-${small}.webp ${small}w, ~/img/${name}-${large}.webp ${large}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;

@@ -127,6 +127,9 @@ export const certificates = [
     ['schull', 'ST@40 Digital Skills, Data Analysis, participation', 'Schull Technologies', null],
   ]],
   ['Science and intellectual property', [
+    ['life-sciences-conference', 'Maiden Faculty of Life Sciences International Conference, attendance', 'University of Ilorin', 'May 2026'],
+    ['wipo-dl203', 'Advanced Course on Intellectual Property, Traditional Knowledge and Traditional Cultural Expressions (DL-203)', 'WIPO Academy', 'Jul 2025'],
+    ['genomac', 'International Genomics and Bioinformatics Bootcamp', 'Genomac Institute', 'Nov 2024'],
     ['wipo-dl101', 'General Course on Intellectual Property (DL-101)', 'WIPO Academy', 'Nov 2024'],
   ]],
   ['Professional development', [

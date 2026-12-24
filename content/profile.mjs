@@ -1,0 +1,114 @@
+// Single source of truth for biography, experience and honours.
+// Every claim here is traced in docs/CONTENT_SOURCES.md.
+export const person = {
+  name: 'Elijah Adeniji',
+  fullName: 'Adeniji Elijah Adetomiwa',
+  brand: 'Eterniti',
+  role: 'AI engineer and computational biochemist',
+  location: 'Ilorin, Nigeria',
+  email: 'adenijielijah2003@gmail.com',
+  cv: '~/cv/Elijah-Adeniji-CV.pdf',
+  links: {
+    GitHub: 'https://github.com/DataGuy-Eterniti',
+    'Hugging Face': 'https://huggingface.co/Eterniti',
+    LinkedIn: 'https://www.linkedin.com/in/elijahadeniji',
+  },
+};
+
+export const education = [
+  {
+    dates: 'Dec 2021 – Oct 2026',
+    title: 'B.Sc. Biochemistry, First Class Honours',
+    org: 'University of Ilorin',
+    text: 'CGPA 4.85/5.00. Overall Best Graduating Student in both the Department of Biochemistry and the Faculty of Life Sciences. Thesis on <i>Solanum aethiopicum</i> extract, lipid profile and cardiovascular risk biomarkers in Wistar rats, supervised by Dr. S. A. Omar.',
+  },
+  {
+    dates: 'Aug 2026 – present',
+    title: 'B.Sc. Computer Science, in progress',
+    org: 'University of the People',
+    text: 'Building the formal computing foundation under the research engineering I already do.',
+  },
+];
+
+export const experience = [
+  {
+    dates: 'Sep 2025 – present',
+    title: 'Co-founder, COO and Project Manager',
+    org: 'FaceTrust AI',
+    text: 'Set scope, milestones and KPIs, and coordinate a team across product, biometrics, design, research and communications for an identity-verification venture.',
+  },
+  {
+    dates: 'Sep – Nov 2026',
+    title: 'AI Strategist and Systems Administrator Intern',
+    org: 'Hinansho',
+    text: 'Systems administration and digital operations for a real-estate app and website, plus AI-assisted content.',
+  },
+  {
+    dates: '2026 – present',
+    title: 'Data Analytics Tutor',
+    org: 'DigiTech Academy',
+    text: 'Teach data analysis with Excel, SQL, Python and Power BI.',
+  },
+  {
+    dates: 'Jan – Jun 2026',
+    title: 'Data Analyst Intern, Business Intelligence',
+    org: 'Kolekto',
+    text: 'Queried and reconciled transaction records in Supabase with SQL, and reported monthly totals and ad hoc findings directly to the CEO.',
+  },
+  {
+    dates: 'Oct 2025 – Feb 2026',
+    title: 'STEM Tutor',
+    org: 'The Seal Academy',
+    text: 'Taught nucleic acid metabolism, enzymology and lipid metabolism to more than 50 undergraduates.',
+  },
+  {
+    dates: 'Sep – Oct 2025',
+    title: 'Data Analysis Intern',
+    org: 'Codveda Technologies',
+    text: 'Built Tableau and Power BI dashboards and the data preparation behind them.',
+  },
+  {
+    dates: '2025',
+    title: 'Medical Laboratory Industrial Trainee',
+    org: 'Bamise Hospital, Ilorin',
+    text: 'Supervised routine diagnostics: blood glucose, hepatitis screening, blood grouping, urinalysis, microscopy and malaria testing.',
+  },
+];
+
+export const honours = [
+  ['2026', 'Overall Best Graduating Student', 'Department of Biochemistry and Faculty of Life Sciences, University of Ilorin'],
+  ['2022–25', 'University of Ilorin Scholarship Award', 'Overall best student, three consecutive sessions'],
+  ['2024–26', 'Stanford AIMI Symposium scholarship', 'Virtual attendance scholarship, awarded three years running'],
+  ['2026', 'First runner-up, Unilever × UNICEF FUCAP pitch challenge', 'Team pitch'],
+  ['2026', 'Undergraduate finalist, USAII Global AI Hackathon', 'Team Clarity, as team lead'],
+  ['2024–25', 'WIPO Project 1% for Africa', 'DL-101 and DL-203 distance-learning awards'],
+];
+
+export const leadership = [
+  ['2025 – present', 'Co-founder and COO, FaceTrust AI'],
+  ['2026', 'Team Lead, Team Clarity, USAII Global AI Hackathon'],
+  ['2026', 'Vice President, Haayaa Students’ Ambassadors Program, Unilorin'],
+  ['2025 – 2026', 'Central Executive Council, Faculty of Science Christian Student Fellowship, Unilorin'],
+  ['2024 – 2026', 'Head of Department, Sunday School Unit, RCCG New Life Sanctuary Parish'],
+];
+
+export const toolkit = [
+  ['Machine learning', 'Python, PyTorch, CNNs, scikit-learn, participant-level splitting, ROC-AUC, sensitivity and specificity, reproducible GPU notebooks'],
+  ['LLMs and agents', 'Tool calling, MCP servers, RAG, DPO and LoRA, activation steering, red-teaming, evaluation harnesses'],
+  ['Biochemistry', 'Lipid and enzyme assays, spectrophotometry, Soxhlet extraction, chromatography, clinical diagnostics, GraphPad and SPSS'],
+  ['Data and delivery', 'SQL, Supabase, Power BI, Tableau, FastAPI, Docker, Git, Render, Vercel, technical writing'],
+];
+
+export const certificates = [
+  ['wipo-dl101', 'General Course on Intellectual Property (DL-101)', 'WIPO Academy', 'Nov 2024'],
+  ['techmindset', 'Artificial Intelligence for Africa, six-month course', 'University of Ilorin and Tech Mindset Africa', 'Sep 2025'],
+  ['dsn', 'Microsoft-supported AI Developers Program, participation', 'Digital Skills Nigeria and DSN', 'Nov 2025'],
+  ['loubby', 'No-Code/Low-Code AI Automation Bootcamp', 'Loubby AI with Divverse Labs', 'Oct 2025'],
+  ['incubator-hub', 'Data Analysis training', 'Digital SkillUp Africa and The Incubator Hub', 'Nov 2025'],
+  ['power-bi', 'Power BI Bootcamp', 'Power BI Project Club', 'Sep 2025'],
+  ['datacamp', 'Understanding Data Science', 'DataCamp', 'Nov 2025'],
+  ['deloitte', 'Data Analytics Job Simulation', 'Deloitte via Forage', 'Jun 2025'],
+  ['schull', 'ST@40 Digital Skills, Data Analysis, participation', 'Schull Technologies', null],
+  ['alx-foundations', 'Professional Foundations', 'ALX', 'Oct 2024'],
+  ['alx-ai', 'AI Career Essentials, eight-week programme', 'ALX', 'Jul 2024'],
+];

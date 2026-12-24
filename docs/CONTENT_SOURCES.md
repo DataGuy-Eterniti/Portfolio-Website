@@ -8,7 +8,12 @@ Every number on the site should trace to a row here. Checked 24 December 2026.
 | Roles and dates | Profile brief and CV; Codveda from the project brief |
 | Honours and leadership | Profile brief; USAII finalist status from the project brief |
 | FaceTrust AI grant: ₦50M, 45 of 30,000+ applicants | Profile brief and CV |
-| Certificates: titles, issuers and dates | Read from the documents in `archive/certificates/` |
+| Certificates: titles, issuers and dates | Read from the documents in `archive/certificates/` and from the owner's private certificates folder, which is not in version control |
+| Bamise Hospital, March to August 2025 | Month of completion confirmed by the owner; the year follows the CVs, which all say 2025 |
+| FaceTrust AI usage: 5 institutions, 200+ faces, 1,000+ verifications | Reported by the owner, 24 December 2026; not independently audited |
+| Scholar of the Year; Cardtonic scholarship; Kwara AI Summit | Award image, scholars' announcement and participant poster supplied by the owner |
+| Sons of God Foundation scholarship | Award letter, 20 November 2025 (private) |
+| Student-society talks | Event posters. The Growth Lab poster gives 26 April without a year; 2026 is taken from the file date |
 | NeuroLeak tasks, results and grader validation | [`neuroleak-eval`](https://github.com/DataGuy-Eterniti/neuroleak-eval) README and `results/outcomes.md` |
 | NeuroLeak chart data (34 trials) | Extracted from `results/outcomes.md` into `content/data/neuroleak-trials.json` |
 | NeuroFusion-SZ dataset, split and metrics | [Day 6 and Day 7 reports](https://github.com/NeuroFusion-SZ/NeuroFusion-Schizophrenia/tree/main/Daily-Report), which supersede that repository's README |
@@ -18,10 +23,17 @@ Every number on the site should trace to a row here. Checked 24 December 2026.
 | OmniHermes design and limits | [`OmniHermes`](https://github.com/DataGuy-Eterniti/OmniHermes) README |
 | Axiom experiments | [`axiom`](https://github.com/DataGuy-Eterniti/axiom) README, EXP-002, 004, 008 to 010 |
 | Bridger evaluation | [`bridger`](https://github.com/DataGuy-Eterniti/bridger) README and `results/EVALUATION.md` |
-| KollyKode, NecroLab AI, polygenic risk, Last Signal | README of each public repository |
+| DoomsdayAI | [`Doomsday-AI`](https://github.com/DataGuy-Eterniti/Doomsday-AI) README, E005, E009, E010, E013, E015 |
+| Last Signal | [`last-signal-escape-city`](https://github.com/DataGuy-Eterniti/last-signal-escape-city) README; trailer supplied by the owner |
+| ARC Prize 2026 | The owner's paper and [Kaggle notebook](https://www.kaggle.com/code/adenijielijah/arc2-nvarc-v1) |
+| BioHaloRa | [Model card](https://huggingface.co/Eterniti/BioHaloRa-V2) and project README. Halo itself is by White Circle |
+| Knight Eterniti, WifWheel | README of each public repository |
+| SmartFarmar | Pitch deck, which names another founder, and the prototype's commit history, which is the owner's |
+| Retain | Owner's experiment log: best public score 0.83826 on 24 December 2026. Competition still open |
+| KollyKode, NecroLab AI, polygenic risk | README of each public repository |
 | CASMI, Clarity, BotaniTech, HackaCon | Project brief |
 | Manuscript and conference status | Profile brief and project brief |
 
 ## Figures
 
-All project images are resized copies of figures and screenshots already published in the repositories above. None were redrawn. The NeuroLeak chart on the home page is drawn from the trial data.
+Photographs and award images were supplied by the owner and carry no location data. All project images are resized copies of figures and screenshots already published in the repositories above. None were redrawn. The NeuroLeak chart on the home page is drawn from the trial data.

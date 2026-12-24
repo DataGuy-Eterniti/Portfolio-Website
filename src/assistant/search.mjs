@@ -31,6 +31,8 @@ const PHRASES = [
   [/^who (are|r|is) (you|u|elijah|adeniji|he)\b|about (yourself|you|elijah|him)\W*$|introduce|what (do|does) (you|u|he|elijah) do\W*$/, 'who'],
   [/are (you|u) (a |an )?(real|human|ai|bot|robot|person|chatbot)|what is eterniti|who is eterniti|(is|are) (this|you) (really )?elijah/, 'eterniti'],
   [/(work|collaborate|partner) with (you|u|him|elijah)|hire (you|u|him|elijah)|are (you|u) (available|open)/, 'hire'],
+  [/(work|working|employed) (for|at|with) (nvidia|amd)|(nvidia|amd) (employee|staff|partner)/, 'employer'],
+  [/diagnos|(am|is) (i|he|she|my \w+) (sick|ill)|treat (me|my)/, 'medical'],
   [/how old|your age|when were you born/, 'private'],
   [/where (are|do) (you|u)|where is (he|elijah)/, 'location'],
   [/^(thanks|thank you|thx)\b/, 'thanks'],

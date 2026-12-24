@@ -107,6 +107,8 @@ export const toolkit = [
 // [group, [[image, title, issuer, date], ...]]
 export const certificates = [
   ['AI and agents', [
+    ['neurips-repro', 'NeurIPS 2026 Papers Repro Hackathon, participation', 'Hugging Face and Gradio', 'Dec 2026'],
+    ['lexsi', 'AI Safety and Alignment Hackathon, participation', 'Lexsi.ai with Cohere Labs and Hugging Face', 'Nov 2026'],
     ['amd-agents', 'AI Agents 101: Building AI Agents with MCP and Open-Source Inference', 'AMD AI Academy', 'Sep 2026'],
     ['lablab-enterprise', 'Transforming Enterprise Through AI', 'lablab.ai', 'May 2026'],
     ['maryland-ai', 'AI and Career Empowerment, non-credit course', 'University of Maryland, Robert H. Smith School of Business', 'Oct 2025'],

@@ -5,7 +5,7 @@ import { dirname, extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.xml': 'application/xml', '.txt': 'text/plain' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.pdf': 'application/pdf', '.xml': 'application/xml', '.txt': 'text/plain' };
 
 export function serve(port = 4173) {
   const server = createServer(async (req, res) => {
@@ -16,6 +16,13 @@ export function serve(port = 4173) {
       if (!file.startsWith(dist + sep)) throw new Error('outside dist');
       if (!extname(file)) { res.writeHead(301, { location: `${path}/` }); return res.end(); }
       const body = await readFile(file);
+      // Browsers need byte ranges to seek within a video.
+      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '');
+      if (range && Number(range[1]) < body.length) {
+        const start = Number(range[1]), end = Math.min(range[2] ? Number(range[2]) : Infinity, body.length - 1);
+        res.writeHead(206, { 'content-type': types[extname(file)] ?? 'application/octet-stream', 'content-range': `bytes ${start}-${end}/${body.length}`, 'accept-ranges': 'bytes', 'cache-control': 'no-store' });
+        return res.end(body.subarray(start, end + 1));
+      }
       res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' });
       res.end(body);
     } catch {
